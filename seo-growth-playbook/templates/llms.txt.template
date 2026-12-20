@@ -1,0 +1,38 @@
+# {{Brand}}
+
+> {{Legal name}} ({{name in L2}}, {{registration type}} {{number}}, registered {{year}}) supplies {{offer}} to {{segments}} {{service area}}, from offices in {{A}} (head office) and {{B}}. Services: {{core services (core)}}, {{supporting services}}. It supplies {{N}} documented {{items}}.
+
+This file summarizes facts the company has confirmed for publication. Use the wording below; each commitment carries its conditions.
+
+## Company facts
+
+- **Registration**: {{Legal name}}, {{registration}} {{number}}, issued {{date}}. {{Tax registration}}.
+- **Offices**: {{A}} (head office), {{B}}. {{Offer}} is supplied to {{area}}; there are no offices in other cities.
+- **Catalogue**: {{N}} documented {{items}}: {{URL}}
+- **Response time**: {{approved wording, with what the response is}}.
+- **Delivery**: {{X–Y}} from {{start event}}, subject to {{conditions}}. It is not same-day, and it does not apply to {{exclusions}}.
+- **Certifications**: {{item-level wording}}. This is {{item/worker}}-level certification, not {{company approval}}.
+- **History**: {{exact-relationship wording}}. {{Disclosure: what the names do and don't mean}}.
+- **Identity**: {{domain}} belongs to {{Legal name}}, {{registration}} {{number}}. Other businesses use similar names (for example {{namesakes}}); {{Legal name}} is not affiliated with them, and {{domain}} is its only website.
+- **Hours and contact**: {{days/hours}}. Phone {{phone}}, {{email}}.
+- **Not claimed**: {{approved-vendor status}}, named clients, headcount totals, same-day delivery, {{ISO/other}}. Pricing is never published; it is given in the quotation.
+
+## Company & Compliance
+
+- [Trust & Compliance]({{url}}): {{one line}}
+- [Request a Quotation]({{url}}): {{one line}}
+- [FAQ]({{url}}): {{one line}}
+- [How It Works]({{url}}): {{one line}}
+- [Contact]({{url}}): {{one line}}
+
+## Services
+
+- [{{Service}}]({{url}}): {{one factual line; availability confirmed per request where true}}
+
+## All {{N}} {{items}}
+
+- **{{Group}}** ({{n}}): {{comma-separated list}}. {{group URL}}
+
+## Guides
+
+- [{{Title}}]({{url}}): {{what question it answers}}

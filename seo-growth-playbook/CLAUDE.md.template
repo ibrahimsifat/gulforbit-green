@@ -1,0 +1,54 @@
+# {{Project name}}: project memory for Claude
+
+{{One sentence: what the business sells, to whom, where.}}
+
+**Single objective:** appear when a {{buyer}} needs {{offer}} and is ready to contact a supplier,
+and turn that visit into {{a request / call / WhatsApp}}.
+
+**The test for every task:** does it help a {{buyer}} find us, understand what we genuinely offer,
+and send an actionable request for work we can fulfil? If not, it does not proceed.
+
+## Read before any content, SEO or copy work
+
+| File | Role |
+|---|---|
+| `docs/seo/business-goals.md` | **Source of truth.** Approved facts and exact wording, pending evidence, owner decisions, glossary, banned words. Wins over everything |
+| `docs/seo/MASTER-PLAN.md` | **Plan of record.** State, queue, content standards (§4), guardrails (§5) |
+| `seo-growth-playbook/` | The reusable playbook: principles, page-type standards, prompts, templates |
+
+## Stack
+
+- {{framework, rendering, i18n, hosting}}
+- Default locale: {{…}} (unprefixed), other: {{/en}}. x-default = {{…}}
+- Content: one file per entity under `content/<type>/`, with `define.ts` + `registry.ts`
+- NAP and identifiers: `config/company.ts` only
+- Approved claims: `lib/claims.ts` → `fact("key", locale)`; never retype them
+- Banned phrases: `scripts/banned-claims.mjs`
+
+## Commands
+
+```bash
+pnpm test                 # content guards + SEO utils
+pnpm lint && npx tsc --noEmit && npx knip
+pnpm seo:dates            # after content changes; commit lib/content-dates.json
+pnpm build && PORT=3456 pnpm start
+node scripts/seo-crawl.mjs http://localhost:3456   # ALWAYS localhost
+node scripts/indexnow.mjs <paths>                  # after deploy
+```
+
+## Rules
+
+1. Never claim a certification, client, project, headcount, partnership, registration or government relationship that a company document doesn't evidence. Unknown → ask the owner (CONFIRM).
+2. Conditional facts keep their condition and never go in titles or meta descriptions.
+3. No published rates. No named clients without permission. No invented reviews or case studies.
+4. Write for buyers, never {{audience to deflect}}.
+5. {{Second language}} is researched, not translated; use the glossary.
+6. Every commercial page's primary CTA goes to {{/request-quote}} with context pre-filled.
+7. Crawl the local build, never production, unless asked (hosting quota).
+8. Never submit the real form locally (live email keys).
+9. Commit only when the owner says so. {{Pushing main deploys to production.}}
+10. Label findings VERIFIED / DATA / DOCUMENTED / REC / HYPOTHESIS / CONFIRM.
+
+## Skills
+
+`.claude/skills/`: seo-guardrails, seo-release-check, seo-content-writer, gsc-quick-wins, ai-visibility-check.

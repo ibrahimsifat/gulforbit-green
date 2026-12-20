@@ -1,0 +1,34 @@
+name: SEO crawl gate
+
+# Crawls every sitemap URL of a finished Vercel deployment (preview or
+# production) and fails on SEO regressions. See scripts/seo-crawl.mjs.
+# One crawl per deployment only: each production crawl costs hosting quota.
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Base URL to crawl
+        default: https://www.example.com
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  crawl:
+    if: github.event_name == 'workflow_dispatch' || github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Crawl deployment
+        env:
+          TARGET_URL: ${{ github.event.deployment_status.environment_url || github.event.deployment_status.target_url || inputs.url }}
+          SITE_URL: https://www.example.com
+          # Only needed when Vercel Deployment Protection is on for previews.
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: node scripts/seo-crawl.mjs "$TARGET_URL"

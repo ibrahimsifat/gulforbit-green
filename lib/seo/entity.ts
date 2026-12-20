@@ -1,0 +1,71 @@
+import { COMPANY } from "@/config/company";
+import { SEO_CONFIG } from "./config";
+
+/**
+ * Stable schema.org ids. The full entity graph is emitted on home, about and
+ * contact only; every other page references the company by @id.
+ * Never change an id once published.
+ */
+export const ORG_ID = `${COMPANY.siteUrl}/#organization`;
+export const BUSINESS_ID = `${COMPANY.siteUrl}/#business`;
+
+export function websiteId(locale: string) {
+  return locale === SEO_CONFIG.defaultLocale ? `${COMPANY.siteUrl}/#website` : `${COMPANY.siteUrl}/${locale}/#website`;
+}
+
+export function orgRef(locale: string) {
+  return { "@type": "Organization", "@id": ORG_ID, name: locale === "ar" ? COMPANY.nameAr : COMPANY.name, url: COMPANY.siteUrl };
+}
+
+/** Organization + business node. Fields waiting on the owner are omitted, never faked. */
+export function entityGraph(locale: string) {
+  const ar = locale === "ar";
+  const sameAs = COMPANY.profiles.length ? [...COMPANY.profiles] : undefined;
+  const org = {
+    "@type": "Organization",
+    "@id": ORG_ID,
+    name: COMPANY.name,
+    alternateName: COMPANY.nameAr,
+    url: COMPANY.siteUrl,
+    logo: `${COMPANY.siteUrl}/icon.svg`,
+    ...(COMPANY.legalName ? { legalName: COMPANY.legalName } : {}),
+    ...(COMPANY.registrationNumber
+      ? { identifier: { "@type": "PropertyValue", propertyID: "CR", value: COMPANY.registrationNumber } }
+      : {}),
+    ...(COMPANY.email ? { email: COMPANY.email } : {}),
+    telephone: COMPANY.phoneIntl,
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: COMPANY.phoneIntl,
+      contactType: "sales",
+      areaServed: "SA",
+      availableLanguage: ["ar", "en"],
+    },
+    ...(sameAs ? { sameAs } : {}),
+  };
+  const business = {
+    "@type": "HomeAndConstructionBusiness",
+    "@id": BUSINESS_ID,
+    name: ar ? COMPANY.nameAr : COMPANY.name,
+    url: COMPANY.siteUrl,
+    image: `${COMPANY.siteUrl}/images/og-image.jpg`,
+    telephone: COMPANY.phoneIntl,
+    parentOrganization: { "@id": ORG_ID },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: ar ? COMPANY.address.cityAr : COMPANY.address.city,
+      addressRegion: ar ? COMPANY.address.regionAr : COMPANY.address.region,
+      addressCountry: COMPANY.address.country,
+    },
+    areaServed: [{ "@type": "City", name: ar ? "الرياض" : "Riyadh" }, { "@type": "Country", name: ar ? "المملكة العربية السعودية" : "Saudi Arabia" }],
+  };
+  const website = {
+    "@type": "WebSite",
+    "@id": websiteId(locale),
+    url: locale === SEO_CONFIG.defaultLocale ? COMPANY.siteUrl : `${COMPANY.siteUrl}/${locale}`,
+    name: ar ? COMPANY.nameAr : COMPANY.name,
+    inLanguage: locale,
+    publisher: { "@id": ORG_ID },
+  };
+  return { "@context": "https://schema.org", "@graph": [org, business, website] };
+}
