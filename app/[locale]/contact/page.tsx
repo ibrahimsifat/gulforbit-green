@@ -2,13 +2,13 @@ import { Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { COMPANY, telHref } from "@/config/company";
+import { COMPANY, mailHref, telHref } from "@/config/company";
 import { HOME, UI } from "@/content/site";
 import { getLocale, type LocaleParams } from "@/lib/page";
 import { createPageMetadata } from "@/lib/seo";
 import { entityGraph } from "@/lib/seo/entity";
 
-// CONFIRM Q3 (address, hours) and Q4 (email) — add them here and in config/company.ts.
+// Street address and map pin: pending from the owner (business-goals.md).
 const T = {
   title: { ar: "تواصل معنا | جلف أوربت جرين بالرياض", en: "Contact Gulf Orbit Green, Riyadh" },
   desc: {
@@ -18,7 +18,12 @@ const T = {
   h1: { ar: "تواصل معنا", en: "Contact us" },
   intro: { ar: "للطلبات وعروض الأسعار، راسلنا على واتساب أو اتصل بنا مباشرة.", en: "For orders and quotations, message us on WhatsApp or call us directly." },
   area: { ar: "نطاق الخدمة", en: "Service area" },
-  areaText: { ar: "الرياض وخارجها", en: "Riyadh and beyond" },
+  areaText: { ar: "الرياض والخرج وخارجهما", en: "Riyadh, Al-Kharj and beyond" },
+  email: { ar: "البريد الإلكتروني", en: "Email" },
+  hours: { ar: "ساعات العمل", en: "Working hours" },
+  hoursText: { ar: "الأحد إلى الخميس، 8 صباحاً إلى 5 مساءً", en: "Sunday to Thursday, 8:00 am to 5:00 pm" },
+  nursery: { ar: "المشتل", en: "Nursery" },
+  nurseryText: { ar: "الرياض", en: "Riyadh" },
 };
 
 export async function generateMetadata({ params }: LocaleParams) {
@@ -39,6 +44,18 @@ export default async function ContactPage({ params }: LocaleParams) {
           <div className="rounded-2xl bg-white p-6 ring-1 ring-leaf-100">
             <dt className="text-sm text-gray-500">{UI.mobile[locale]} / {UI.whatsapp[locale]}</dt>
             <dd className="mt-1 text-xl font-bold text-leaf-900" dir="ltr"><a href={telHref} data-event="phone_click">{locale === "ar" ? COMPANY.phoneLocal : COMPANY.phone}</a></dd>
+          </div>
+          <div className="rounded-2xl bg-white p-6 ring-1 ring-leaf-100">
+            <dt className="text-sm text-gray-500">{T.email[locale]}</dt>
+            <dd className="mt-1 text-xl font-bold text-leaf-900" dir="ltr"><a href={mailHref}>{COMPANY.email}</a></dd>
+          </div>
+          <div className="rounded-2xl bg-white p-6 ring-1 ring-leaf-100">
+            <dt className="text-sm text-gray-500">{T.hours[locale]}</dt>
+            <dd className="mt-1 text-lg font-bold text-leaf-900">{T.hoursText[locale]}</dd>
+          </div>
+          <div className="rounded-2xl bg-white p-6 ring-1 ring-leaf-100">
+            <dt className="text-sm text-gray-500">{T.nursery[locale]}</dt>
+            <dd className="mt-1 text-xl font-bold text-leaf-900">{T.nurseryText[locale]}</dd>
           </div>
           <div className="rounded-2xl bg-white p-6 ring-1 ring-leaf-100">
             <dt className="text-sm text-gray-500">{T.area[locale]}</dt>

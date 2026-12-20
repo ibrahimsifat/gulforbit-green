@@ -30,8 +30,9 @@ export function createPageMetadata({ locale, path = "", title, description, imag
   const localeMeta = SEO_CONFIG.localeMetadata[locale];
   const withBrand = `${title} | ${siteName}`;
   return {
-    // Drop the brand suffix when it would push the title past 60 characters.
-    title: { absolute: withBrand.length > 60 ? title : withBrand },
+    // Drop the brand suffix when the title already names the brand, or when it
+    // would push the title past 60 characters.
+    title: { absolute: title.includes(siteName) || withBrand.length > 60 ? title : withBrand },
     description: desc,
     metadataBase: new URL(SEO_CONFIG.siteUrl),
     alternates: { canonical, ...(noindex ? {} : { languages: getLanguageAlternates(path) }) },

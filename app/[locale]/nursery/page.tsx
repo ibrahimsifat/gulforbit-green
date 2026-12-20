@@ -5,18 +5,18 @@ import { GALLERY, UI } from "@/content/site";
 import { getLocale, type LocaleParams } from "@/lib/page";
 import { createPageMetadata } from "@/lib/seo";
 
-// CONFIRM Q2 (business-goals.md): once the owner confirms the nursery is ours and
-// where it is, add its location, a map, and "our nursery" wording here.
+// Nursery is ours and in Riyadh (owner, 2026-12-20). Add the map pin and street
+// address here when the owner sends them.
 const T = {
-  title: { ar: "صور المشتل: أشجار ظل وحمضيات ونخيل للمشاريع", en: "Nursery Photos: Shade Trees, Citrus & Palms" },
+  title: { ar: "مشتلنا في الرياض: أشجار ظل وحمضيات للمشاريع", en: "Our Nursery in Riyadh: Shade Trees & Citrus" },
   desc: {
-    ar: "صور حقيقية حديثة من المشتل: أشجار ظل ومزهرة وحمضيات في أحواض وأكياس زراعة على شبكات ري بالتنقيط، متاحة للتوريد للمشاريع في الرياض وخارجها.",
-    en: "Recent, real photos from the nursery: shade, flowering and citrus trees in containers and grow bags on drip irrigation, available to supply projects in Riyadh and beyond.",
+    ar: "صور حقيقية من مشتل جلف أوربت جرين في الرياض: أشجار ظل ومزهرة وحمضيات في أحواض وأكياس زراعة على ري بالتنقيط، للتوريد للمشاريع في الرياض وخارجها.",
+    en: "Real photos from Gulf Orbit Green's nursery in Riyadh: shade, flowering and citrus trees in containers and grow bags on drip irrigation, supplied to projects.",
   },
-  h1: { ar: "صور حقيقية من المشتل", en: "Real photos from the nursery" },
+  h1: { ar: "مشتلنا في الرياض", en: "Our nursery in Riyadh" },
   intro: {
-    ar: "التقطت هذه الصور في المشتل في ديسمبر 2026. تظهر فيها صفوف من أشجار الظل والأشجار المزهرة والحمضيات، بعضها في أحواض بلاستيكية وبعضها في أكياس زراعة قماشية، وجميعها على خطوط ري بالتنقيط مع دعامات للساق. عند طلبك نرسل صوراً حديثة للأصناف والمقاسات المختارة لمشروعك قبل التحميل.",
-    en: "These photos were taken at the nursery in December 2026. They show rows of shade, flowering and citrus trees, some in plastic containers and some in fabric grow bags, all on drip lines with stem stakes. When you order, we send recent photos of the species and sizes selected for your project before loading.",
+    ar: "مشتل جلف أوربت جرين في الرياض هو مصدر الأشجار التي نورّدها للمشاريع. التقطت هذه الصور فيه في ديسمبر 2026، وتظهر فيها صفوف من أشجار الظل والأشجار المزهرة والحمضيات، بعضها في أحواض بلاستيكية وبعضها في أكياس زراعة قماشية، وجميعها على خطوط ري بالتنقيط مع دعامات للساق. عند طلبك نرسل صوراً حديثة للأصناف والمقاسات المختارة لمشروعك قبل التحميل.",
+    en: "Gulf Orbit Green's nursery in Riyadh is where the trees we supply to projects come from. These photos were taken there in December 2026. They show rows of shade, flowering and citrus trees, some in plastic containers and some in fabric grow bags, all on drip lines with stem stakes. When you order, we send recent photos of the species and sizes selected for your project before loading.",
   },
   why: { ar: "ما الذي تبحث عنه في صور الأشجار", en: "What to look for in tree photos" },
   checks: {

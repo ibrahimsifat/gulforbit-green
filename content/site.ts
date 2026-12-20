@@ -6,7 +6,7 @@ export const UI = {
     home: { ar: "الرئيسية", en: "Home" },
     services: { ar: "الخدمات", en: "Services" },
     trees: { ar: "الأشجار والنباتات", en: "Trees & plants" },
-    nursery: { ar: "صور المشتل", en: "Nursery photos" },
+    nursery: { ar: "مشتلنا", en: "Our nursery" },
     faq: { ar: "الأسئلة الشائعة", en: "FAQ" },
     about: { ar: "من نحن", en: "About" },
     contact: { ar: "تواصل معنا", en: "Contact" },
@@ -50,10 +50,10 @@ export const HOME = {
     ar: "ست خدمات يمكن طلبها منفصلة أو معاً في طلب واحد، من توريد شتلة واحدة الصنف بكميات كبيرة إلى تنفيذ بند اللاندسكيب كاملاً مع الري.",
     en: "Six services you can order separately or together, from a large quantity of one species to the full landscape package with irrigation.",
   },
-  proofTitle: { ar: "صور حقيقية من المشتل", en: "Real photos from the nursery" },
+  proofTitle: { ar: "صور حقيقية من مشتلنا في الرياض", en: "Real photos from our nursery in Riyadh" },
   proofIntro: {
-    ar: "أشجار ظل ومزهرة وحمضيات في أحواض وأكياس زراعة على شبكات ري بالتنقيط. الصور حديثة وغير معدلة، ونرسل صور الأصناف المطلوبة قبل التوريد.",
-    en: "Shade, flowering and citrus trees in containers and grow bags on drip irrigation. The photos are recent and unedited, and we send photos of the requested species before delivery.",
+    ar: "نزرع ونرعى في مشتلنا بالرياض أشجار ظل ومزهرة وحمضيات في أحواض وأكياس زراعة على شبكات ري بالتنقيط. الصور حديثة وغير معدلة، ونرسل صور الأصناف المطلوبة قبل التوريد.",
+    en: "At our nursery in Riyadh we grow shade, flowering and citrus trees in containers and grow bags on drip irrigation. The photos are recent and unedited, and we send photos of the requested species before delivery.",
   },
   whyTitle: { ar: "لماذا يتعامل معنا المقاولون", en: "Why contractors work with us" },
   why: [
@@ -71,7 +71,7 @@ export const HOME = {
     },
     {
       h: { ar: "الرياض وخارجها", en: "Riyadh and beyond" },
-      p: { ar: "نخدم المشاريع داخل الرياض وخارجها، ونخطط النقل حسب الكمية والموقع.", en: "We serve projects in Riyadh and beyond and plan transport by quantity and location." },
+      p: { ar: "نخدم المشاريع في الرياض والخرج وخارجهما، ونخطط النقل حسب الكمية والموقع.", en: "We serve projects in Riyadh, Al-Kharj and beyond, and plan transport by quantity and location." },
     },
   ],
   ctaTitle: { ar: "عندك جدول كميات أو قائمة أصناف؟", en: "Have a BOQ or a species list?" },
@@ -99,7 +99,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     q: { ar: "من عملاؤكم؟", en: "Who are your customers?" },
-    a: { ar: "الشركات والمقاولون داخل الرياض وخارجها: مقاولو اللاندسكيب والبناء، والمطورون، والمجمعات، وإدارات المرافق.", en: "Businesses and contractors in Riyadh and beyond: landscape and building contractors, developers, compounds and facility managers." },
+    a: { ar: "الشركات والمقاولون داخل الرياض وخارجها: مقاولو اللاندسكيب والبناء، والمطورون، والمجمعات، وإدارات المرافق. جلف أوربت جرين علامة تابعة لشركة جلف أوربت، التي تخدم المقاولين أيضاً في توريد العمالة والسقالات.", en: "Businesses and contractors in Riyadh and beyond: landscape and building contractors, developers, compounds and facility managers. Gulf Orbit Green is a brand of Gulf Orbit Company, which also serves contractors with manpower and scaffolding supply." },
   },
   {
     q: { ar: "كيف أطلب عرض سعر؟", en: "How do I request a quote?" },
@@ -111,7 +111,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     q: { ar: "هل تخدمون مدناً خارج الرياض؟", en: "Do you serve cities outside Riyadh?" },
-    a: { ar: "نعم، نخدم المشاريع داخل الرياض وخارجها. أرسل موقع المشروع مع الطلب.", en: "Yes, we serve projects in Riyadh and beyond. Include the site location in your request." },
+    a: { ar: "نعم، نخدم المشاريع في الرياض والخرج وخارجهما. أرسل موقع المشروع مع الطلب لنؤكد النقل والموعد.", en: "Yes, we serve projects in Riyadh, Al-Kharj and beyond. Include the site location in your request so we can confirm transport and timing." },
   },
   {
     q: { ar: "هل يمكن طلب التوريد فقط دون الزراعة؟", en: "Can I order supply only, without planting?" },
@@ -143,4 +143,22 @@ export const GALLERY: { image: string; alt: L }[] = [
   { image: "yellow-flowering-canopy", alt: { ar: "تاج شجرة مزهرة باللون الأصفر", en: "Yellow flowering canopy" } },
   { image: "dense-canopy-trees", alt: { ar: "أشجار بتاج كثيف", en: "Trees with dense canopy" } },
   { image: "acacia-like-trees", alt: { ar: "أشجار بأوراق صغيرة", en: "Small-leaved trees" } },
+];
+
+/**
+ * Species the owner confirmed in stock (list sent 2026-12-20, spellings confirmed
+ * the same day). Botanical names only where the identification is certain;
+ * "طلح ملحي" stays Arabic-only by owner decision. No water-need or size claims
+ * until the owner supplies sizes.
+ */
+export const AVAILABLE_SPECIES: { ar: string; en: string; botanical?: string; use: "shade" | "flowering" }[] = [
+  { ar: "لسان العصفور", en: "Ash tree", botanical: "Fraxinus", use: "shade" },
+  { ar: "طلح ملحي", en: "Talh Malhi (salt-tolerant Acacia)", use: "shade" },
+  { ar: "أكاسيا", en: "Acacia", botanical: "Acacia", use: "shade" },
+  { ar: "لوز هندي", en: "Indian almond", botanical: "Terminalia catappa", use: "shade" },
+  { ar: "بروسوبس", en: "Prosopis", botanical: "Prosopis", use: "shade" },
+  { ar: "نيم", en: "Neem", botanical: "Azadirachta indica", use: "shade" },
+  { ar: "تيكوما", en: "Tecoma", botanical: "Tecoma stans", use: "flowering" },
+  { ar: "جاكرندا", en: "Jacaranda", botanical: "Jacaranda mimosifolia", use: "flowering" },
+  { ar: "لبخ (لبق)", en: "Lebbek tree", botanical: "Albizia lebbeck", use: "shade" },
 ];

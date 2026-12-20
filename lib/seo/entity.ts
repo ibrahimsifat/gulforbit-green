@@ -32,7 +32,9 @@ export function entityGraph(locale: string) {
     ...(COMPANY.registrationNumber
       ? { identifier: { "@type": "PropertyValue", propertyID: "CR", value: COMPANY.registrationNumber } }
       : {}),
-    ...(COMPANY.email ? { email: COMPANY.email } : {}),
+    email: COMPANY.email,
+    // Gulf Orbit Green is a brand of Gulf Orbit Company; same legal entity as gulforbit.sa.
+    parentOrganization: { "@type": "Organization", "@id": `${COMPANY.parent.url}/#organization`, name: COMPANY.parent.name, url: COMPANY.parent.url },
     telephone: COMPANY.phoneIntl,
     contactPoint: {
       "@type": "ContactPoint",
@@ -50,14 +52,25 @@ export function entityGraph(locale: string) {
     url: COMPANY.siteUrl,
     image: `${COMPANY.siteUrl}/images/og-image.jpg`,
     telephone: COMPANY.phoneIntl,
+    email: COMPANY.email,
     parentOrganization: { "@id": ORG_ID },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [...COMPANY.openingHours.days],
+      opens: COMPANY.openingHours.opens,
+      closes: COMPANY.openingHours.closes,
+    },
     address: {
       "@type": "PostalAddress",
       addressLocality: ar ? COMPANY.address.cityAr : COMPANY.address.city,
       addressRegion: ar ? COMPANY.address.regionAr : COMPANY.address.region,
       addressCountry: COMPANY.address.country,
     },
-    areaServed: [{ "@type": "City", name: ar ? "الرياض" : "Riyadh" }, { "@type": "Country", name: ar ? "المملكة العربية السعودية" : "Saudi Arabia" }],
+    areaServed: [
+      { "@type": "City", name: ar ? "الرياض" : "Riyadh" },
+      ...COMPANY.deliveryCities.map((c) => ({ "@type": "City", name: ar ? c.ar : c.en })),
+      { "@type": "Country", name: ar ? "المملكة العربية السعودية" : "Saudi Arabia" },
+    ],
   };
   const website = {
     "@type": "WebSite",

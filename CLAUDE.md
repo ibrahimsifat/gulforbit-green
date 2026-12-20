@@ -1,8 +1,8 @@
 # Gulf Orbit Green: project memory for Claude
 
 B2B supplier of seedlings, trees and palms, planting, landscaping and irrigation installation for
-businesses and contractors in Riyadh and beyond. Site: gulforbitgreen.com. Sister brand of Gulf Orbit
-(gulforbit.sa, `../gulf-orbit`), whose SEO playbook this project follows (`seo-growth-playbook/`).
+businesses and contractors in Riyadh and beyond. Site: gulforbitgreen.com. A brand of Gulf Orbit Company
+(CR 7023622322, gulforbit.sa, `../gulf-orbit`), whose SEO playbook this project follows (`seo-growth-playbook/`).
 
 **Single objective:** appear when a contractor or business needs plants, trees, palms, planting,
 landscaping or irrigation and is ready to contact a supplier, and turn that visit into a WhatsApp quote request.
@@ -42,7 +42,7 @@ pnpm dev                                    # :3002
 ## Rules
 
 1. No claim without evidence: certifications, clients, years, nursery size, tree counts, government work. Unknown → CONFIRM in business-goals.md.
-2. No prices. No "guarantee"/"ضمان" without a written term. No "our nursery"/"مشتلنا" until Q2 is confirmed (banned-claims enforces it).
+2. No prices. No "guarantee"/"ضمان" without a written term. The nursery is ours and in Riyadh, but never state its size, area or tree count without evidence.
 3. No page for a species, service or city we can't supply. Species pages only after the owner's stock list (Q5).
 4. Write for contractors and businesses, not single-plant home shoppers.
 5. Arabic is researched, not translated. Use the glossary (توريد, not بيع, on B2B pages).

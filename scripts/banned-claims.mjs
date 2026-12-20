@@ -76,9 +76,6 @@ export const BANNED_CLAIMS = [
   /أكبر مشتل|المشتل الأكبر/,
   /ضمان (مكتوب|شامل|استبدال)/,
   /معتمدون|شركة معتمدة/,
-  // Until Q2 confirms the nursery is ours and where it is:
-  /\bour nursery\b/i,
-  /مشتلنا|مشاتلنا/,
 
   // ---- Project-specific (add yours, with a date) ----
   // 2026-09-27: owner withdrew giga-project history

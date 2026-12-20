@@ -2,7 +2,7 @@
 
 **Status:** source of truth for facts, approved wording, owner decisions and banned words.
 **Rule:** if any other doc disagrees with this one, this one wins. Nothing is published that isn't here.
-**Last updated:** 2026-12-20 (first draft from the owner's brief; items marked CONFIRM are blocked on the owner).
+**Last updated:** 2026-12-20 (owner answered Q1–Q4, Q6, Q11, Q14 the same day; items still marked CONFIRM are blocked on the owner).
 
 ---
 
@@ -50,25 +50,33 @@ Not buyers (filter out): job seekers, students, single-plant home shoppers, "how
 | F3 | Phone / WhatsApp | 053 242 9504 | +966 53 242 9504 | Same number for calls and WhatsApp | Owner brief | 2026-12-20 |
 | F4 | Who we serve | نخدم الشركات والمقاولين داخل الرياض وخارجها | We serve businesses and contractors in Riyadh and beyond | Do not name cities until CONFIRMED | Owner brief | 2026-12-20 |
 | F5 | What we do | نوفر ونزرع الشتلات والأشجار والنخيل بمختلف أنواعها، وننفّذ أعمال تنسيق الحدائق وتركيب شبكات الري حسب احتياجات المشروع | We supply and plant seedlings, trees and palms of many kinds, and carry out landscaping and irrigation installation to suit each project | | Owner brief | 2026-12-20 |
-| F6 | Nursery stock exists | (photos only, no caption claims about size) | | Photos 2026-12-19 show containerised trees on drip irrigation | Photo set | 2026-12-19 |
+| F6 | Nursery is ours, in Riyadh | مشتلنا في الرياض | our nursery in Riyadh | No size, tree count or area until evidenced. Street address and pin pending | Owner answer | 2026-12-20 |
+| F7 | Legal entity | جلف أوربت جرين علامة تابعة لشركة جلف أوربت (سجل تجاري 7023622322) | Gulf Orbit Green is a brand of Gulf Orbit Company (CR 7023622322) | Same CR as gulforbit.sa. Never give the brand its own founding date | Owner answer; CR from gulf-orbit config | 2026-12-20 |
+| F8 | Link to Gulf Orbit | | | One line on About + footer; schema `parentOrganization` → gulforbit.sa `#organization` | Owner answer | 2026-12-20 |
+| F9 | Email | info@gulforbitgreen.com | | **Mailbox must be created before launch** | Owner answer | 2026-12-20 |
+| F10 | Hours | الأحد إلى الخميس، 8 صباحاً إلى 5 مساءً | Sunday–Thursday, 08:00–17:00 | Must match GBP | Owner answer | 2026-12-20 |
+| F11 | Delivery cities | الرياض والخرج وخارجهما | Riyadh, Al-Kharj and beyond | Only Al-Kharj is named; other cities case by case | Owner answer | 2026-12-20 |
+| F12 | Photos before loading | نرسل صوراً حديثة للأشجار المختارة قبل التحميل | We send recent photos of the selected trees before loading | Every order | Owner answer | 2026-12-20 |
+| F14 | Species in stock | لسان العصفور، طلح ملحي، أكاسيا، لوز هندي، بروسوبس، نيم، تيكوما، جاكرندا، لبخ | Ash, Talh Malhi, Acacia, Indian almond, Prosopis, Neem, Tecoma, Jacaranda, Lebbek | Sizes pending. Owner wrote يوكوما → تيكوما, بوسروبط → بروسوبس (confirmed); طلح ملحي Arabic-only | Owner list (photo of note) | 2026-12-20 |
+| F13 | Photo-documented handover | كل منطقة تُسلَّم بصور | Each area is handed over with photos | Planting/landscaping orders | Owner answer | 2026-12-20 |
 
 ## Pending evidence: CONFIRM before publishing (owner questions)
 
 | # | Question | Why it matters | Status |
 |---|---|---|---|
-| Q1 | Registered legal name and CR number of Gulf Orbit Green (or is it a branch/activity of Gulf Orbit Company, CR 7023622322)? | Schema `legalName` / `identifier`, About page, Google Business Profile | CONFIRM |
-| Q2 | Is the nursery in the photos **owned/operated by us**, or a partner nursery we source from? Where is it (district/city, map pin)? | Decides whether we can say "our nursery" and open a GBP listing at that address | CONFIRM |
-| Q3 | Office address and working hours | NAP, GBP, schema | CONFIRM |
-| Q4 | Business email (e.g. info@gulforbitgreen.com) | Contact, schema, form delivery | CONFIRM |
-| Q5 | Species list in stock now, with typical sizes (height, container/bag size) | Species pages and catalogue; no page for a species we can't supply | CONFIRM |
-| Q6 | Cities we actually deliver to outside Riyadh (Al-Kharj, Qassim, Eastern Province, Jeddah…) | Location pages only for real coverage | CONFIRM |
+| Q1 ✅ F7 | Registered legal name and CR number of Gulf Orbit Green (or is it a branch/activity of Gulf Orbit Company, CR 7023622322)? | Schema `legalName` / `identifier`, About page, Google Business Profile | CONFIRM |
+| Q2 ✅ F6 (pin pending) | Is the nursery in the photos **owned/operated by us**, or a partner nursery we source from? Where is it (district/city, map pin)? | Decides whether we can say "our nursery" and open a GBP listing at that address | CONFIRM |
+| Q3 ½ F10 (street address pending) | Office address and working hours | NAP, GBP, schema | CONFIRM |
+| Q4 ✅ F9 | Business email (e.g. info@gulforbitgreen.com) | Contact, schema, form delivery | CONFIRM |
+| Q5 ½ F14 (sizes pending) | Species list in stock now, with typical sizes (height, container/bag size) | Species pages and catalogue; no page for a species we can't supply | Owner (2026-12-20): "all kinds of plants in Saudi, most are used". Next: a proposed list of ~20 common landscape species for the owner to tick, then one page each |
+| Q6 ✅ F11 | Cities we actually deliver to outside Riyadh (Al-Kharj, Qassim, Eastern Province, Jeddah…) | Location pages only for real coverage | CONFIRM |
 | Q7 | Do we offer **maintenance contracts** after planting? Plant replacement terms? | Extra service page; warranty wording (never "guarantee" without a written term) | CONFIRM |
 | Q8 | Minimum order, and whether we sell to individuals at all | Deflect retail buyers clearly | CONFIRM |
 | Q9 | Typical response time to a complete WhatsApp request | A response-time fact for CTAs | CONFIRM |
 | Q10 | Any projects we may name (with permission) and photos of planted sites | Projects page; nothing published until confirmed in writing | CONFIRM |
-| Q11 | May we say "sister company of Gulf Orbit" and link the two sites? | Entity disambiguation and trust; cross-links | CONFIRM |
+| Q11 ✅ F7/F8 | May we say "sister company of Gulf Orbit" and link the two sites? | Entity disambiguation and trust; cross-links | CONFIRM |
 | Q12 | Do we grow-to-order / contract-grow for large projects? | Strong B2B differentiator seen at competitors | CONFIRM |
-| Q14 | The v0 copy promises two process steps: **photos of the selected trees before loading**, and **photo-documented handover per area**. Can operations always do these? If not, we remove them | They are on every service page | CONFIRM |
+| Q14 ✅ F12/F13 | The v0 copy promises two process steps: **photos of the selected trees before loading**, and **photo-documented handover per area**. Can operations always do these? If not, we remove them | They are on every service page | CONFIRM |
 | Q15 | Brand logo and colours (the site uses a placeholder leaf mark and green palette) | Header, favicon, OG image, GBP | CONFIRM |
 | Q13 | Social accounts (Instagram, TikTok, X, YouTube, LinkedIn) to create or link | `sameAs`, off-site plan | CONFIRM |
 
@@ -77,6 +85,8 @@ Not buyers (filter out): job seekers, students, single-plant home shoppers, "how
 | Date | Decision | Effect |
 |---|---|---|
 | 2026-12-20 | Default language Arabic (unprefixed), English at `/en`; x-default = Arabic | Locale routing |
+| 2026-12-20 | Gulf Orbit Green is a brand of Gulf Orbit Company (CR 7023622322); say so and link gulforbit.sa | About, footer, schema parentOrganization |
+| 2026-12-20 | "Our nursery" / "مشتلنا" allowed (removed from banned-claims.mjs) | Nursery page and home |
 | 2026-12-20 | Primary CTA = WhatsApp quote request (wa.me/966532429504) with page context | Every page |
 | (proposed) | Never target competitor brand names | Reject tool suggestions |
 | (proposed) | No published prices; "request a quote" only | Prices change by size, season and quantity |

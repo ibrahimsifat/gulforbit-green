@@ -8,10 +8,13 @@ export const COMPANY = {
   name: "Gulf Orbit Green",
   nameAr: "جلف أوربت جرين",
 
-  /** CONFIRM Q1: registered name and CR number. Not emitted while null. */
-  legalName: null as string | null,
-  legalNameAr: null as string | null,
-  registrationNumber: null as string | null,
+  /**
+   * Gulf Orbit Green is a brand of Gulf Orbit Company (owner, 2026-12-20).
+   * Same registered company and CR as gulforbit.sa (../gulf-orbit/config/company.ts).
+   */
+  legalName: "Gulf Orbit Company",
+  legalNameAr: "شركة جلف أوربت",
+  registrationNumber: "7023622322",
 
   siteUrl: "https://gulforbitgreen.com",
 
@@ -24,13 +27,13 @@ export const COMPANY = {
   /** Digits only, for wa.me links. */
   phoneWhatsApp: "966532429504",
 
-  /** CONFIRM Q4. */
-  email: null as string | null,
+  /** Owner, 2026-12-20. The mailbox must exist on the domain before launch. */
+  email: "info@gulforbitgreen.com",
 
   /** CONFIRM Q13: only profiles opened and confirmed to be this company. */
   profiles: [] as readonly string[],
 
-  /** City we are based in (owner brief). Street address: CONFIRM Q3. */
+  /** Nursery is ours and in Riyadh (owner, 2026-12-20). Street address and map pin: pending. */
   address: {
     city: "Riyadh",
     cityAr: "الرياض",
@@ -39,10 +42,21 @@ export const COMPANY = {
     country: "SA",
   },
 
-  /** Sister company (CONFIRM Q11 before linking publicly). */
-  sister: { name: "Gulf Orbit", url: "https://www.gulforbit.sa" },
+  /** Sunday–Thursday (owner, 2026-12-20). */
+  openingHours: {
+    days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+    opens: "08:00",
+    closes: "17:00",
+  },
+
+  /** Cities confirmed for delivery besides Riyadh (owner, 2026-12-20). */
+  deliveryCities: [{ en: "Al-Kharj", ar: "الخرج" }],
+
+  /** Parent brand: same company (owner approved saying so and linking, 2026-12-20). */
+  parent: { name: "Gulf Orbit", nameAr: "جلف أوربت", url: "https://www.gulforbit.sa" },
 } as const;
 
+export const mailHref = `mailto:${COMPANY.email}`;
 export const telHref = `tel:${COMPANY.phoneIntl}`;
 
 /** wa.me link with a prefilled message, so sales sees which page the enquiry came from. */
