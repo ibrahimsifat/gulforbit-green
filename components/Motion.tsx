@@ -2,17 +2,18 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
+const SELECTOR = "[data-reveal]:not(.is-in), .draw:not(.is-in)";
+
 /**
  * Adds `.is-in` to [data-reveal] and `.draw` elements the first time they enter
- * the viewport (styles in globals.css). One observer for the whole page; re-run
- * after client-side navigation. Elements already on screen reveal immediately.
+ * the viewport (styles in globals.css). A MutationObserver also picks up
+ * elements rendered later (filtered species, opened dialogs, new routes).
  */
 export function Motion() {
   const pathname = usePathname();
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in), .draw:not(.is-in)");
     if (!("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("is-in"));
+      document.querySelectorAll(SELECTOR).forEach((el) => el.classList.add("is-in"));
       return;
     }
     const io = new IntersectionObserver(
@@ -26,8 +27,22 @@ export function Motion() {
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
     );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const watch = (root: ParentNode) => root.querySelectorAll(SELECTOR).forEach((el) => io.observe(el));
+    watch(document);
+    const mo = new MutationObserver((records) => {
+      for (const r of records) {
+        r.addedNodes.forEach((n) => {
+          if (!(n instanceof Element)) return;
+          if (n.matches(SELECTOR)) io.observe(n);
+          watch(n);
+        });
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
   }, [pathname]);
   return null;
 }

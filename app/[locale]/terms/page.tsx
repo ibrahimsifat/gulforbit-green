@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: LocaleParams) {
 export default async function Page({ params }: LocaleParams) {
   const locale = await getLocale(params);
   return (
-    <div className="container prose-copy max-w-3xl space-y-4 py-10">
-      <h1 className="text-3xl font-bold text-leaf-900">{T.title[locale]}</h1>
+    <div className="container prose-copy max-w-3xl space-y-4 py-16">
+      <h1 className="text-display-lg font-bold">{T.title[locale]}</h1>
       {T.body[locale].map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
     </div>
   );

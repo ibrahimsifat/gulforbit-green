@@ -3,26 +3,21 @@ import { FaqList, faqSchema } from "@/components/Faq";
 import { HeroTree } from "@/components/home/HeroTree";
 import { CoverageMap } from "@/components/home/CoverageMap";
 import { QuickRequestBar } from "@/components/home/QuickRequestBar";
-import { DripLine } from "@/components/DripLine";
-import {
-  IconArrow, IconBoq, IconBuilding, IconCameraLeaf, IconClipboardCheck, IconPin, IconTag, IconTruckTree, IconWhatsApp, SERVICE_ICONS,
-} from "@/components/icons";
-import { Silhouette } from "@/components/icons/Silhouette";
+import { CtaBand } from "@/components/Cta";
+import { IconArrow, IconBuilding, IconCameraLeaf, IconPin, IconTruckTree } from "@/components/icons";
 import { Img } from "@/components/Img";
 import { JsonLd } from "@/components/JsonLd";
-import { AddToList } from "@/components/request/AddToList";
+import { ProcessTimeline } from "@/components/ProcessTimeline";
+import { ServiceRows } from "@/components/ServiceRows";
+import { SpeciesCard } from "@/components/SpeciesCard";
 import { HOME_V1 as H } from "@/content/home";
-import { SERVICES } from "@/content/services";
 import { AVAILABLE_SPECIES, GALLERY, HOME, HOME_FAQS, UI } from "@/content/site";
 import { href } from "@/lib/i18n";
 import { getLocale, type LocaleParams } from "@/lib/page";
 import { createPageMetadata } from "@/lib/seo";
 import { entityGraph } from "@/lib/seo/entity";
-import { composeWhatsApp } from "@/lib/whatsapp";
 
 const TRUST_ICONS = { pin: IconPin, camera: IconCameraLeaf, truck: IconTruckTree, building: IconBuilding } as const;
-const FLOW_ICONS = { boq: IconBoq, tag: IconTag, camera: IconCameraLeaf, truck: IconTruckTree, clipboard: IconClipboardCheck } as const;
-const SUPPLY = ["tree-supply", "palm-supply", "plant-supply"];
 
 export async function generateMetadata({ params }: LocaleParams) {
   const locale = await getLocale(params);
@@ -31,8 +26,6 @@ export async function generateMetadata({ params }: LocaleParams) {
 
 export default async function HomePage({ params }: LocaleParams) {
   const locale = await getLocale(params);
-  const supply = SUPPLY.map((s) => SERVICES.find((x) => x.slug === s)!);
-  const install = SERVICES.filter((s) => !SUPPLY.includes(s.slug));
   const half = Math.ceil(HOME_FAQS.length / 2);
 
   return (
@@ -95,49 +88,7 @@ export default async function HomePage({ params }: LocaleParams) {
           <Link href={href(locale, "services")} className="link-grow inline-flex items-center gap-1.5 font-semibold text-sap-600">{H.allServices[locale]} <IconArrow className="h-4 w-4" /></Link>
         </div>
 
-        <p className="mt-12 text-sm font-semibold uppercase tracking-wide text-bark-500">{H.supplyLabel[locale]}</p>
-        <div className="mt-4 divide-y divide-forest-700/10 border-y border-forest-700/10">
-          {supply.map((s, i) => {
-            const Icon = SERVICE_ICONS[s.icon];
-            return (
-              <article key={s.slug} className="group grid items-center gap-6 py-8 md:grid-cols-[220px_1fr_auto] md:gap-10" data-reveal>
-                <Link href={href(locale, `services/${s.slug}`)} className="relative block overflow-hidden rounded-media" tabIndex={-1} aria-hidden>
-                  <Img name={s.image} alt="" sizes="220px" className="aspect-[4/3] w-full transition-transform duration-500 group-hover:scale-[1.04]" />
-                </Link>
-                <div>
-                  <div className="flex items-center gap-3">
-                    <span className="num text-sm font-semibold text-sap-500">0{i + 1}</span>
-                    <Icon className="h-7 w-7 text-sap-500" />
-                    <h3 className="text-2xl font-bold"><Link href={href(locale, `services/${s.slug}`)} className="link-grow">{s.name[locale]}</Link></h3>
-                  </div>
-                  <p className="mt-3 max-w-2xl text-bark-700">{s.answer[locale]}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {s.includes[locale].slice(0, 3).map((x) => <li key={x} className="tag">{x}</li>)}
-                  </ul>
-                </div>
-                <Link href={href(locale, `services/${s.slug}`)} aria-label={s.name[locale]} className="hidden h-14 w-14 place-items-center rounded-full border border-forest-700/15 text-forest-800 transition-colors group-hover:border-sap-500 group-hover:bg-sap-500 group-hover:text-white md:grid">
-                  <IconArrow className="h-5 w-5" />
-                </Link>
-              </article>
-            );
-          })}
-        </div>
-
-        <p className="mt-12 text-sm font-semibold uppercase tracking-wide text-bark-500">{H.installLabel[locale]}</p>
-        <div className="-mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
-          {install.map((s, i) => {
-            const Icon = SERVICE_ICONS[s.icon];
-            return (
-              <Link key={s.slug} href={href(locale, `services/${s.slug}`)} className="group relative w-[82%] shrink-0 snap-start overflow-hidden rounded-media bg-forest-900 p-7 text-white md:w-auto" data-reveal style={{ ["--i" as string]: i }}>
-                <div className="bg-veins-light absolute inset-0 opacity-60" aria-hidden />
-                <Icon className="relative h-12 w-12 text-leaf-300 transition-transform duration-300 group-hover:-translate-y-1" />
-                <h3 className="relative mt-6 text-xl font-bold">{s.name[locale]}</h3>
-                <p className="relative mt-2 line-clamp-3 text-sm text-leaf-100/85">{s.answer[locale]}</p>
-                <span className="relative mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-leaf-300">{UI.learnMore[locale]} <IconArrow className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" /></span>
-              </Link>
-            );
-          })}
-        </div>
+        <ServiceRows locale={locale} />
       </section>
 
       {/* 4 — Species in stock */}
@@ -153,20 +104,7 @@ export default async function HomePage({ params }: LocaleParams) {
             <Link href={href(locale, "trees")} className="link-grow inline-flex items-center gap-1.5 font-semibold text-sap-600">{H.speciesAll[locale]} <IconArrow className="h-4 w-4" /></Link>
           </div>
           <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {AVAILABLE_SPECIES.map((sp, i) => {
-              const name = locale === "ar" ? sp.ar : sp.en;
-              return (
-                <li key={sp.slug} className="group flex flex-col rounded-media border border-forest-700/10 bg-white p-4 transition-shadow hover:shadow-raise" data-reveal style={{ ["--i" as string]: i % 5 }}>
-                  <div className="flex items-start justify-between">
-                    <span className="tag text-xs">{H.use[sp.use][locale]}</span>
-                  </div>
-                  <Silhouette form={sp.form} flower={sp.flower} className="mx-auto my-3 h-24 w-20 text-sap-500" />
-                  <p className="font-display font-semibold">{name}</p>
-                  <p className="min-h-[1.25rem] text-xs italic text-bark-500" dir="ltr" lang="la">{sp.botanical ?? (locale === "ar" ? "" : sp.ar)}</p>
-                  <AddToList id={sp.slug} name={name} locale={locale} className="mt-4 w-full justify-center" />
-                </li>
-              );
-            })}
+            {AVAILABLE_SPECIES.map((sp, i) => <SpeciesCard key={sp.slug} sp={sp} locale={locale} i={i} />)}
           </ul>
         </div>
       </section>
@@ -177,27 +115,7 @@ export default async function HomePage({ params }: LocaleParams) {
           <p className="eyebrow">{H.flowEyebrow[locale]}</p>
           <h2 id="flow-title" className="mt-3 text-display-lg font-bold">{H.flowTitle[locale]}</h2>
         </div>
-        <div className="relative mt-12">
-          <DripLine className="absolute inset-x-0 top-[34px] hidden lg:block" />
-          <ol className="relative grid gap-10 lg:grid-cols-5 lg:gap-6">
-            {H.flow.map((st, i) => {
-              const Icon = FLOW_ICONS[st.icon as keyof typeof FLOW_ICONS];
-              return (
-                <li key={st.t.en} className="relative flex gap-4 lg:block" data-reveal style={{ ["--i" as string]: i }}>
-                  <span className="relative z-10 grid h-[68px] w-[68px] shrink-0 place-items-center rounded-full border-2 border-sap-500 bg-sand-100 text-sap-600">
-                    <Icon className="h-8 w-8" />
-                    <span className="num absolute -top-1 -end-1 grid h-6 w-6 place-items-center rounded-full bg-forest-900 text-xs font-bold text-white">{i + 1}</span>
-                  </span>
-                  {i < H.flow.length - 1 && <span className="absolute start-[33px] top-[72px] h-[calc(100%-36px)] border-s-2 border-dotted border-sap-500/60 lg:hidden" aria-hidden />}
-                  <div className="lg:mt-5">
-                    <h3 className="font-display text-lg font-semibold">{st.t[locale]}</h3>
-                    <p className="mt-1.5 text-sm text-bark-700">{st.s[locale]}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
+        <div className="mt-12"><ProcessTimeline locale={locale} /></div>
       </section>
 
       {/* 6 — Drifting photo band */}
@@ -249,21 +167,7 @@ export default async function HomePage({ params }: LocaleParams) {
       </section>
 
       {/* 9 — Closing CTA */}
-      <section className="container mt-28">
-        <div className="relative overflow-hidden rounded-media bg-forest-900 px-6 py-14 text-white md:px-14">
-          <div className="bg-veins-light absolute inset-0" aria-hidden />
-          <div className="relative grid items-center gap-8 md:grid-cols-[1fr_auto]">
-            <div>
-              <p className="eyebrow text-leaf-300 before:bg-leaf-300">{H.ctaEyebrow[locale]}</p>
-              <h2 className="mt-3 max-w-2xl text-display-lg font-bold">{H.ctaTitle[locale]}</h2>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
-              <a href={composeWhatsApp(locale, {})} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" className="btn-whatsapp"><IconWhatsApp className="h-5 w-5" /> {UI.whatsappCta[locale]}</a>
-              <Link href={href(locale, "request-quote")} className="btn border border-white/30 text-white hover:bg-white/10">{H.ctaQuote[locale]}</Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CtaBand locale={locale} />
     </>
   );
 }

@@ -1,8 +1,11 @@
-import { IconPhone as Phone } from "@/components/icons";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { COMPANY, telHref } from "@/config/company";
-import { HOME, UI } from "@/content/site";
+import { IconBoq, IconPhone, IconWhatsApp } from "@/components/icons";
+import { PageHero } from "@/components/PageHero";
+import { ProcessTimeline } from "@/components/ProcessTimeline";
+import { CopyTemplate } from "@/components/quote/CopyTemplate";
+import { StepRequest } from "@/components/quote/StepRequest";
+import { COMPANY, telHref, whatsAppHref } from "@/config/company";
+import { HOME_V1 as H } from "@/content/home";
+import { UI } from "@/content/site";
 import { getLocale, type LocaleParams } from "@/lib/page";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -12,22 +15,28 @@ const T = {
     ar: "اطلب عرض سعر من جلف أوربت جرين عبر واتساب 053 242 9504: أرسل جدول الكميات أو الأصناف والمقاسات والكميات وموقع المشروع والموعد المطلوب.",
     en: "Request a quote from Gulf Orbit Green on WhatsApp +966 53 242 9504: send your BOQ, or species, sizes, quantities, site location and required date.",
   },
+  eyebrow: { ar: "طريقتان للطلب", en: "Two ways to request" },
   h1: { ar: "اطلب عرض سعر", en: "Request a quote" },
   intro: {
-    ar: "أسرع طريقة للحصول على عرض سعر هي إرسال طلب مكتمل على واتساب. يمكنك إرسال جدول الكميات أو المخطط كملف أو صورة، أو كتابة القائمة مباشرة.",
-    en: "The fastest way to a quotation is a complete request on WhatsApp. Send the BOQ or drawing as a file or photo, or type the list directly.",
+    ar: "ابنِ طلبك خطوة بخطوة ليُرسل كرسالة واتساب مرتبة، أو أرسل جدول الكميات أو المخطط مباشرة كملف أو صورة.",
+    en: "Build your request step by step and it is sent as a tidy WhatsApp message, or send your BOQ or drawing directly as a file or photo.",
   },
+  boqTitle: { ar: "عندك جدول كميات؟", en: "Have a BOQ?" },
+  boqText: { ar: "أرسله كما هو على واتساب (PDF أو Excel أو صورة)، مع موقع المشروع والموعد.", en: "Send it as is on WhatsApp (PDF, Excel or photo) with the site location and date." },
+  boqBtn: { ar: "أرسل جدول الكميات", en: "Send your BOQ" },
+  boqMsg: { ar: "مرحباً جلف أوربت جرين، أرفقت جدول الكميات لطلب عرض سعر. موقع المشروع: ", en: "Hello Gulf Orbit Green, I'm attaching our BOQ for a quotation. Site location: " },
   listTitle: { ar: "ضمّن في رسالتك", en: "Include in your message" },
   list: {
     ar: ["اسم الشركة واسم المسؤول", "الخدمة: توريد، زراعة، تنسيق حدائق، شبكات ري، أو أكثر من خدمة", "الأصناف والمقاسات والكميات، أو جدول الكميات", "موقع المشروع (المدينة والحي أو رابط الموقع)", "الموعد المطلوب، وهل التوريد على دفعات", "أي مواصفات خاصة من الاستشاري أو الجهة المالكة"],
     en: ["Company name and contact person", "Service: supply, planting, landscaping, irrigation, or several", "Species, sizes and quantities, or the BOQ", "Site location (city and district, or a map link)", "Required date, and whether delivery is phased", "Any special specification from the consultant or owner"],
   },
-  template: { ar: "نموذج رسالة جاهز", en: "Ready-made message" },
-  msg: {
+  template: {
     ar: "مرحباً جلف أوربت جرين،\nالشركة: \nالخدمة المطلوبة: \nالأصناف والمقاسات والكميات: \nموقع المشروع: \nالموعد المطلوب: ",
     en: "Hello Gulf Orbit Green,\nCompany: \nService needed: \nSpecies, sizes and quantities: \nSite location: \nRequired date: ",
   },
-  useTemplate: { ar: "أرسل النموذج على واتساب", en: "Send this template on WhatsApp" },
+  copy: { ar: "انسخ نموذج الرسالة", en: "Copy message template" },
+  copied: { ar: "تم النسخ", en: "Copied" },
+  callTitle: { ar: "تفضّل الاتصال؟", en: "Prefer to call?" },
 };
 
 export async function generateMetadata({ params }: LocaleParams) {
@@ -38,27 +47,38 @@ export async function generateMetadata({ params }: LocaleParams) {
 export default async function RequestQuotePage({ params }: LocaleParams) {
   const locale = await getLocale(params);
   return (
-    <div className="container max-w-4xl py-10">
-      <Breadcrumbs locale={locale} items={[{ name: UI.nav.quote[locale], path: "request-quote" }]} />
-      <h1 className="mt-4 text-3xl font-bold text-leaf-900 md:text-4xl">{T.h1[locale]}</h1>
-      <p className="mt-4 text-lg leading-relaxed text-gray-700">{T.intro[locale]}</p>
-      <div className="mt-6 flex flex-wrap gap-3">
-        <WhatsAppButton message={HOME.waMessage[locale]} label={UI.whatsappCta[locale]} />
-        <a href={telHref} data-event="phone_click" className="inline-flex items-center gap-2 rounded-lg border border-leaf-200 bg-white px-5 py-3 font-semibold text-leaf-800 hover:bg-leaf-50" dir="ltr">
-          <Phone className="h-5 w-5" aria-hidden /> {locale === "ar" ? COMPANY.phoneLocal : COMPANY.phone}
-        </a>
+    <>
+      <PageHero locale={locale} crumbs={[{ name: UI.nav.quote[locale], path: "request-quote" }]} eyebrow={T.eyebrow[locale]} title={T.h1[locale]} intro={T.intro[locale]} />
+      <div className="container mt-12 grid items-start gap-8 lg:grid-cols-[1fr_380px]">
+        <StepRequest locale={locale} />
+        <aside className="space-y-4">
+          <section className="relative overflow-hidden rounded-media bg-forest-900 p-6 text-white" aria-labelledby="boq">
+            <div className="bg-veins-light absolute inset-0" aria-hidden />
+            <div className="relative">
+              <IconBoq className="h-10 w-10 text-leaf-300" />
+              <h2 id="boq" className="mt-4 text-xl font-bold">{T.boqTitle[locale]}</h2>
+              <p className="mt-2 text-sm text-leaf-100/90">{T.boqText[locale]}</p>
+              <a href={whatsAppHref(T.boqMsg[locale])} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" className="btn-whatsapp mt-5 w-full"><IconWhatsApp className="h-5 w-5" /> {T.boqBtn[locale]}</a>
+            </div>
+          </section>
+          <section className="rounded-media bg-white p-6 ring-1 ring-forest-700/10" aria-labelledby="inc">
+            <h2 id="inc" className="font-display text-lg font-semibold">{T.listTitle[locale]}</h2>
+            <ol className="mt-3 space-y-2 text-sm text-bark-700">
+              {T.list[locale].map((x, n) => <li key={x} className="flex gap-2"><span className="num font-semibold text-sap-600">{n + 1}.</span>{x}</li>)}
+            </ol>
+            <div className="mt-4"><CopyTemplate text={T.template[locale]} label={T.copy[locale]} done={T.copied[locale]} /></div>
+          </section>
+          <section className="rounded-media bg-white p-6 ring-1 ring-forest-700/10" aria-labelledby="call">
+            <h2 id="call" className="font-display text-lg font-semibold">{T.callTitle[locale]}</h2>
+            <a href={telHref} data-event="phone_click" className="mt-3 inline-flex items-center gap-2 text-2xl font-bold text-forest-900 hover:text-sap-600" dir="ltr"><IconPhone className="h-6 w-6 text-sap-500" /> <span className="num">{locale === "ar" ? COMPANY.phoneLocal : COMPANY.phone}</span></a>
+          </section>
+        </aside>
       </div>
-      <section className="mt-10 rounded-2xl bg-white p-6 ring-1 ring-leaf-100">
-        <h2 className="text-xl font-bold text-leaf-900">{T.listTitle[locale]}</h2>
-        <ol className="mt-4 list-decimal space-y-2 ps-5 text-gray-700">
-          {T.list[locale].map((i) => <li key={i}>{i}</li>)}
-        </ol>
+      <section className="container mt-24" aria-labelledby="proc">
+        <p className="eyebrow">{H.flowEyebrow[locale]}</p>
+        <h2 id="proc" className="mt-3 text-display-lg font-bold">{H.flowTitle[locale]}</h2>
+        <div className="mt-12"><ProcessTimeline locale={locale} /></div>
       </section>
-      <section className="mt-6 rounded-2xl bg-leaf-50 p-6">
-        <h2 className="text-xl font-bold text-leaf-900">{T.template[locale]}</h2>
-        <pre className="mt-4 whitespace-pre-wrap rounded-xl bg-white p-4 font-sans text-gray-700">{T.msg[locale]}</pre>
-        <WhatsAppButton message={T.msg[locale]} label={T.useTemplate[locale]} className="mt-4" />
-      </section>
-    </div>
+    </>
   );
 }

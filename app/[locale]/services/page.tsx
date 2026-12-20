@@ -1,11 +1,9 @@
-import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBand } from "@/components/Cta";
-import { ServiceIcon } from "@/components/Icon";
-import { Img } from "@/components/Img";
-import { SERVICES } from "@/content/services";
+import { PageHero } from "@/components/PageHero";
+import { ProcessTimeline } from "@/components/ProcessTimeline";
+import { ServiceRows } from "@/components/ServiceRows";
+import { HOME_V1 as H } from "@/content/home";
 import { UI } from "@/content/site";
-import { href } from "@/lib/i18n";
 import { getLocale, type LocaleParams } from "@/lib/page";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -30,23 +28,17 @@ export async function generateMetadata({ params }: LocaleParams) {
 export default async function ServicesPage({ params }: LocaleParams) {
   const locale = await getLocale(params);
   return (
-    <div className="container py-10">
-      <Breadcrumbs locale={locale} items={[{ name: UI.nav.services[locale], path: "services" }]} />
-      <h1 className="mt-4 text-3xl font-bold text-leaf-900 md:text-4xl">{T.h1[locale]}</h1>
-      <p className="mt-4 max-w-3xl text-lg leading-relaxed text-gray-700">{T.intro[locale]}</p>
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
-        {SERVICES.map((s) => (
-          <Link key={s.slug} href={href(locale, `services/${s.slug}`)} className="group grid overflow-hidden rounded-2xl border border-leaf-100 bg-white transition hover:border-leaf-500 hover:shadow-md sm:grid-cols-[160px_1fr]">
-            <Img name={s.image} alt={s.name[locale]} sizes="160px" className="h-48 w-full sm:h-full" />
-            <div className="p-6">
-              <span className="inline-flex rounded-lg bg-leaf-50 p-2 text-leaf-700"><ServiceIcon name={s.icon} className="h-5 w-5" /></span>
-              <h2 className="mt-3 text-xl font-bold text-leaf-900">{s.name[locale]}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-gray-600">{s.answer[locale]}</p>
-            </div>
-          </Link>
-        ))}
-      </div>
+    <>
+      <PageHero locale={locale} crumbs={[{ name: UI.nav.services[locale], path: "services" }]} eyebrow={H.servicesEyebrow[locale]} title={T.h1[locale]} intro={T.intro[locale]} image="drip-irrigated-rows" />
+      <section className="container mt-8" aria-label={T.h1[locale]}>
+        <ServiceRows locale={locale} Hn="h2" />
+      </section>
+      <section className="container mt-24" aria-labelledby="proc">
+        <p className="eyebrow">{H.flowEyebrow[locale]}</p>
+        <h2 id="proc" className="mt-3 text-display-lg font-bold">{H.flowTitle[locale]}</h2>
+        <div className="mt-12"><ProcessTimeline locale={locale} /></div>
+      </section>
       <CtaBand locale={locale} />
-    </div>
+    </>
   );
 }
