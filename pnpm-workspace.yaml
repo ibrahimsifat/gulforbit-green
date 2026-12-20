@@ -1,3 +1,7 @@
+# Single-package repo. pnpm 9 (Cloudflare's default) refuses a workspace file without `packages`.
+packages:
+  - "."
+# Build scripts of these are not needed for the static export (wrangler's runtime and esbuild).
 allowBuilds:
-  esbuild: set this to true or false
-  workerd: set this to true or false
+  esbuild: false
+  workerd: false
