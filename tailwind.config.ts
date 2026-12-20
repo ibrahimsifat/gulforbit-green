@@ -11,6 +11,9 @@ const config: Config = {
     container: { center: true, padding: { DEFAULT: "1.25rem", md: "2rem" }, screens: { "2xl": "1240px" } },
     extend: {
       colors: {
+        // Logo colours (owner logo): navy ink and leaf green.
+        navy: { DEFAULT: "#08355A" },
+        brand: { green: "#13994A" },
         forest: { 900: "#0E3B2C", 800: "#134A36", 700: "#17573F" },
         sap: { 500: "#3E9B5B", 600: "#2F7F4A" },
         shoot: { 100: "#EEF8E4", 200: "#DDF2C8" },

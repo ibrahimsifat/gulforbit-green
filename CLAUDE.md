@@ -41,6 +41,7 @@ node scripts/seo-crawl.mjs http://localhost:3456   # crawl gate; ALWAYS local
 pnpm dev                                    # :3002
 node --experimental-strip-types scripts/make-llms.mjs   # regenerate public/llms.txt after content changes
 node scripts/make-contact-assets.mjs        # regenerate WhatsApp QR + vCard after NAP changes
+node scripts/make-brand-assets.mjs          # rebuild logo, favicons, OG image from brand/source/
 ```
 
 ## Rules

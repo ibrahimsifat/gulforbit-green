@@ -80,7 +80,7 @@ Not buyers (filter out): job seekers, students, single-plant home shoppers, "how
 | Q14 ✅ F12/F13 | The v0 copy promises two process steps: **photos of the selected trees before loading**, and **photo-documented handover per area**. Can operations always do these? If not, we remove them | They are on every service page | CONFIRM |
 | Q16 | Confirm which tree "لسان العصفور" is (we show Fraxinus / Ash; Bing searches pair the name with "فيكس") | Correct botanical name on the species page | CONFIRM |
 | Q17 | Review the 30-species list in content/species.ts and strike any species not stocked | No page for a species we can't supply | CONFIRM |
-| Q15 | Brand logo and colours (the site uses a placeholder leaf mark and green palette) | Header, favicon, OG image, GBP | CONFIRM |
+| Q15 | Brand logo and colours | Header, favicon, OG image, GBP | ANSWERED 2026-12-20: owner logo received (navy #08355A + green #13994A, mark + English lockup). Arabic lockup not supplied; the site sets the Arabic name in text beside the mark |
 | Q13 | Social accounts (Instagram, TikTok, X, YouTube, LinkedIn) to create or link | `sameAs`, off-site plan | CONFIRM |
 
 ## Owner decisions

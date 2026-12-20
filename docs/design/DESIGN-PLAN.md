@@ -17,7 +17,7 @@ professional, interactive, green, and built for contractors who want to send a r
 | No motion, no feedback | Everywhere | Purposeful motion: growth, water flow, reveal (section 6) |
 | Nothing interactive except WhatsApp links | Everywhere | Species explorer, request list ("سلة الطلب"), coverage map, gallery lightbox |
 | Lucide generic icons | Everywhere | One custom SVG set drawn for this trade (section 4) |
-| Brand mark is a placeholder circle | Header | Interim wordmark refined; swap when the logo arrives |
+| Brand mark is a placeholder circle | Header | Done 2026-12-20: owner logo (navy + green) in header, footer, favicon, OG image and schema; assets built by `scripts/make-brand-assets.mjs` from `brand/source/` |
 
 ## 2. Design direction: "The nursery ledger"
 

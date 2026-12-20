@@ -27,7 +27,7 @@ export function entityGraph(locale: string) {
     name: COMPANY.name,
     alternateName: COMPANY.nameAr,
     url: COMPANY.siteUrl,
-    logo: `${COMPANY.siteUrl}/icon.svg`,
+    logo: { "@type": "ImageObject", url: `${COMPANY.siteUrl}/brand/logo-schema-600.png`, width: 600, height: 364 },
     ...(COMPANY.legalName ? { legalName: COMPANY.legalName } : {}),
     ...(COMPANY.registrationNumber
       ? { identifier: { "@type": "PropertyValue", propertyID: "CR", value: COMPANY.registrationNumber } }

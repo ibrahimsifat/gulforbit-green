@@ -83,7 +83,7 @@ export default async function AboutPage({ params }: LocaleParams) {
       <section className="container mt-20">
         <div className="relative grid items-center gap-8 overflow-hidden rounded-media bg-forest-900 p-8 text-white md:grid-cols-[auto_1fr_auto] md:p-12">
           <div className="bg-veins-light absolute inset-0" aria-hidden />
-          <LogoMark className="relative h-16 w-16" />
+          <LogoMark tone="light" className="relative h-20 w-20" />
           <div className="relative">
             <h2 className="text-2xl font-bold">{T.parentTitle[locale]}</h2>
             <p className="mt-3 max-w-2xl leading-relaxed text-leaf-100/90">{T.parent[locale]}</p>
