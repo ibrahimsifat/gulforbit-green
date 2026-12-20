@@ -9,7 +9,7 @@ export function MobileBar({ locale }: { locale: Locale }) {
   const wa = composeWhatsApp(locale, {});
   return (
     <>
-      <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-forest-700/10 bg-sand-50/95 p-2.5 backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-forest-700/10 bg-sand-50/95 p-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
         <a href={telHref} data-event="phone_click" className="btn border border-forest-700/20 bg-white text-forest-800">
           <IconPhone className="h-5 w-5 text-sap-500" /> {UI.call[locale]}
         </a>

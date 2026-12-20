@@ -20,7 +20,7 @@ const T = {
 export function Footer({ locale }: { locale: Locale }) {
   const item = "flex items-start gap-2.5 text-sm text-leaf-100";
   return (
-    <footer className="relative mt-24 bg-forest-900 bg-veins-light pb-24 text-white md:pb-28">
+    <footer className="relative mt-24 bg-forest-900 bg-veins-light pb-[calc(6rem+env(safe-area-inset-bottom))] text-white md:pb-28">
       <DripLine tone="light" className="absolute inset-x-0 -top-px" />
       <div className="container grid gap-12 pb-12 pt-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>

@@ -63,8 +63,8 @@ export function Header({ locale }: { locale: Locale }) {
   return (
     <header className={`sticky top-0 z-40 transition-[background-color,box-shadow] duration-300 ${scrolled || mega ? "bg-sand-50/95 shadow-[0_1px_0_rgba(14,59,44,0.08)] backdrop-blur" : "bg-sand-100"}`}>
       <div ref={megaRef} className="relative">
-        <div className={`container flex items-center justify-between gap-4 transition-[height] duration-300 ${scrolled ? "h-16" : "h-[76px]"}`}>
-          <Link href={href(locale)}>
+        <div className={`container flex items-center justify-between gap-2 max-[359px]:px-4 sm:gap-4 transition-[height] duration-300 ${scrolled ? "h-16" : "h-[76px]"}`}>
+          <Link href={href(locale)} className="min-w-0">
             <Logo locale={locale} />
           </Link>
 
@@ -85,7 +85,7 @@ export function Header({ locale }: { locale: Locale }) {
             <a href={telHref} data-event="phone_click" dir="ltr" className="hidden items-center gap-1.5 whitespace-nowrap rounded-tag px-2 py-2 text-sm font-semibold text-forest-800 hover:bg-shoot-100 xl:inline-flex">
               <IconPhone className="h-4 w-4 text-sap-500" /> <span className="num">{locale === "ar" ? COMPANY.phoneLocal : COMPANY.phone}</span>
             </a>
-            <button type="button" onClick={() => setOpen(true)} className="relative inline-flex h-11 items-center gap-1.5 rounded-tag px-2.5 text-sm font-semibold text-forest-800 hover:bg-shoot-100">
+            <button type="button" onClick={() => setOpen(true)} className="relative inline-flex h-11 items-center gap-1.5 rounded-tag px-2 text-sm sm:px-2.5 font-semibold text-forest-800 hover:bg-shoot-100">
               <span className="relative">
                 <IconList className="h-6 w-6 text-sap-500" />
                 <span key={bump} className={`num absolute -top-2 -end-2.5 grid h-5 min-w-5 place-items-center rounded-full px-1 text-[11px] font-bold ${items.length ? "pop bg-sap-500 text-white" : "bg-forest-700/10 text-forest-800"}`}>
@@ -97,7 +97,7 @@ export function Header({ locale }: { locale: Locale }) {
             <Link href={href(locale, "request-quote")} className="btn-primary hidden min-h-[44px] whitespace-nowrap text-sm md:inline-flex">
               {UI.nav.quote[locale]}
             </Link>
-            <button type="button" onClick={() => setSheet(true)} className="rounded-tag p-2 text-forest-900 hover:bg-shoot-100 lg:hidden" aria-label="menu" aria-expanded={sheet}>
+            <button type="button" onClick={() => setSheet(true)} className="rounded-tag p-1.5 text-forest-900 hover:bg-shoot-100 sm:p-2 lg:hidden" aria-label="menu" aria-expanded={sheet}>
               <IconMenu className="h-7 w-7" />
             </button>
           </div>
@@ -169,7 +169,7 @@ export function Header({ locale }: { locale: Locale }) {
             ))}
           </ul>
         </nav>
-        <div className="fixed inset-x-0 bottom-0 grid grid-cols-2 gap-2 bg-forest-900/95 p-4">
+        <div className="fixed inset-x-0 bottom-0 grid grid-cols-2 gap-2 bg-forest-900/95 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <a href={telHref} data-event="phone_click" className="btn border border-white/25 text-white"><IconPhone className="h-5 w-5" /> {UI.call[locale]}</a>
           <a href={composeWhatsApp(locale, {})} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" className="btn-whatsapp"><IconWhatsApp className="h-5 w-5" /> {UI.whatsapp[locale]}</a>
         </div>

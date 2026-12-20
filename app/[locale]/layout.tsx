@@ -18,7 +18,7 @@ const FONT_PRELOADS: Record<Locale, string[]> = {
   en: ["/fonts/alexandria-latin-500-700.woff2", "/fonts/plex-sans-latin-400-600.woff2"],
 };
 
-export const viewport: Viewport = { themeColor: "#1d5e33", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#1d5e33", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SEO_CONFIG.siteUrl),
