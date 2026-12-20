@@ -26,8 +26,8 @@ import { BANNED_CLAIMS } from "./banned-claims.mjs";
 
 // ---- project settings ---------------------------------------------------------------
 
-const PRODUCTION = process.env.SITE_URL || "https://www.{{domain}}";
-const LOCAL = "http://localhost:3000";
+const PRODUCTION = process.env.SITE_URL || "https://gulforbitgreen.com";
+const LOCAL = "http://localhost:3456";
 
 /** First matching prefix wins. The default locale (unprefixed) goes last. */
 const LOCALE_RULES = [
@@ -44,11 +44,7 @@ const REQUIRED_HREFLANG = ["ar", "en", "x-default"];
  * the number without the condition fails. Gulf Orbit's example below.
  */
 const CONDITIONAL_CLAIMS = [
-  {
-    name: "48–72 h mobilization",
-    number: /48\s*(–|-|إلى)\s*72/,
-    condition: /documents|approvals|مستندات|موافقات/,
-  },
+  // None yet. Add {name, number, condition} when the owner approves a conditional fact (e.g. a delivery time).
 ];
 
 /**

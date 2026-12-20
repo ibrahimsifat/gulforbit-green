@@ -66,6 +66,20 @@ export const BANNED_CLAIMS = [
   // ---- Fake social proof ----
   /★★★★★/,
 
+  // ---- Gulf Orbit Green (2026-12-20, docs/seo/business-goals.md) ----
+  /\bbest (price|prices|quality|nursery|supplier)\b/i,
+  /\bcheapest\b|\blowest price/i,
+  /\b\d+\+? years of experience\b/i,
+  /\bISO[- ]?\d{4,5}\b/,
+  /أفضل الأسعار|أقل الأسعار|أرخص/,
+  /خبرة (تزيد عن |أكثر من )?\d+/,
+  /أكبر مشتل|المشتل الأكبر/,
+  /ضمان (مكتوب|شامل|استبدال)/,
+  /معتمدون|شركة معتمدة/,
+  // Until Q2 confirms the nursery is ours and where it is:
+  /\bour nursery\b/i,
+  /مشتلنا|مشاتلنا/,
+
   // ---- Project-specific (add yours, with a date) ----
   // 2026-09-27: owner withdrew giga-project history
   // /projects at NEOM/i,

@@ -39,7 +39,7 @@ export const SERVICES: Service[] = [
     metaTitle: { ar: "توريد شتلات ونباتات للمشاريع في الرياض", en: "Seedling & Plant Supply for Projects in Riyadh" },
     metaDescription: {
       ar: "توريد شتلات وشجيرات ونباتات زينة ومغطيات تربة للشركات والمقاولين في الرياض وخارجها، حسب جدول الكميات ومقاسات المشروع. اطلب عرض سعر عبر واتساب.",
-      en: "Seedlings, shrubs, ornamental plants and ground cover supplied to contractors and businesses in Riyadh and beyond, to your plant schedule. Request a quote on WhatsApp.",
+      en: "Seedlings, shrubs, ornamentals and ground cover for contractors and businesses in Riyadh and beyond, supplied to your plant schedule. Request a quote.",
     },
     h1: { ar: "توريد الشتلات والنباتات للمشاريع في الرياض", en: "Seedling and plant supply for projects in Riyadh" },
     answer: {
@@ -80,6 +80,13 @@ export const SERVICES: Service[] = [
           en: "We recommend checking every load on arrival: species and count, height and size against the order, a sound root ball inside the pot or bag, and no visible pests on the foliage. Phased deliveries that follow site progress reduce the time plants wait unplanted on site, especially in the summer months.",
         },
       },
+      {
+        h: { ar: "التوريد للمشاريع خارج الرياض", en: "Supplying projects outside Riyadh" },
+        body: {
+          ar: "للمشاريع خارج الرياض نخطط الشحنة حسب المسافة وحجم النباتات وعددها، ونحدد موعد الوصول مع فريق الموقع مسبقاً حتى يكون التنزيل والري جاهزين. الشحنات البعيدة تُغطّى وتُروى قبل التحميل لتقليل الجفاف أثناء الطريق، ويُفضّل وصولها في الصباح.",
+          en: "For projects outside Riyadh we plan each load by distance, plant size and quantity, and agree the arrival time with the site team in advance so offloading and watering are ready. Long-distance loads are covered and watered before loading to reduce drying on the road, and are best scheduled to arrive in the morning.",
+        },
+      },
     ],
     faqs: [
       {
@@ -118,7 +125,7 @@ export const SERVICES: Service[] = [
     metaTitle: { ar: "توريد أشجار للمشاريع بالرياض | أشجار ظل وزينة", en: "Tree Supply for Projects in Riyadh | Shade Trees" },
     metaDescription: {
       ar: "توريد أشجار ظل وزينة وأشجار مثمرة بالجملة للمقاولين والشركات في الرياض وخارجها، بالأحجام والمواصفات المطلوبة في جدول الكميات. اطلب عرض سعر.",
-      en: "Shade, ornamental and fruit trees supplied in volume to contractors and businesses in Riyadh and beyond, to the sizes and specifications in your BOQ. Request a quote.",
+      en: "Shade, ornamental and fruit trees supplied in volume to contractors and businesses in Riyadh and beyond, to the sizes in your BOQ. Request a quote.",
     },
     h1: { ar: "توريد الأشجار للمشاريع في الرياض وخارجها", en: "Tree supply for projects in Riyadh and beyond" },
     answer: {
@@ -159,6 +166,13 @@ export const SERVICES: Service[] = [
           en: "We send recent photos of the selected trees before loading so the contractor or consultant can approve them. On arrival, check count, species, height and the condition of trunk and roots. In summer we recommend close, phased deliveries that match pit and irrigation readiness, so trees are not left exposed on site.",
         },
       },
+      {
+        h: { ar: "أخطاء شائعة في طلبات الأشجار", en: "Common mistakes in tree orders" },
+        body: {
+          ar: "من الأخطاء المتكررة: طلب الشجرة بالارتفاع فقط دون حجم الوعاء، أو خلط الارتفاع الكلي بارتفاع الساق، أو طلب كامل الكمية دفعة واحدة قبل جاهزية الجور والري. توضيح هذه النقاط في الطلب الأول يوفر أياماً من المراسلات ويمنع الخلاف عند الاستلام.",
+          en: "Frequent mistakes include ordering a tree by height only without the container size, confusing overall height with clear-stem height, and calling off the full quantity before pits and irrigation are ready. Clarifying these points in the first request saves days of messages and prevents disputes at handover.",
+        },
+      },
     ],
     faqs: [
       {
@@ -197,7 +211,7 @@ export const SERVICES: Service[] = [
     metaTitle: { ar: "توريد نخيل للمشاريع في الرياض | نخيل زينة", en: "Palm Supply for Projects in Riyadh" },
     metaDescription: {
       ar: "توريد نخيل زينة ونخيل بأنواع مختلفة للمقاولين والشركات في الرياض وخارجها، بالارتفاعات المطلوبة، مع النقل والزراعة عند الطلب. اطلب عرض سعر عبر واتساب.",
-      en: "Ornamental palms of several kinds supplied to contractors and businesses in Riyadh and beyond, at the heights you specify, with delivery and planting on request. Request a quote.",
+      en: "Ornamental palms supplied to contractors and businesses in Riyadh and beyond, at the heights you specify, with delivery and planting on request.",
     },
     h1: { ar: "توريد النخيل للمشاريع في الرياض", en: "Palm supply for projects in Riyadh" },
     answer: {
@@ -229,6 +243,20 @@ export const SERVICES: Service[] = [
         body: {
           ar: "يُحدد النخيل عادة بارتفاع الجذع، وتختلف طريقة التحميل والنقل حسب الارتفاع والوزن. لذلك نسأل عن الارتفاع ومدخل الموقع قبل التسعير، لتحديد الشاحنة والمعدات المناسبة وتجنب التأخير يوم التوريد.",
           en: "Palms are usually specified by trunk height, and loading and transport depend on height and weight. We therefore ask for the height and site access before pricing, so the right truck and equipment are planned and delivery day is not delayed.",
+        },
+      },
+      {
+        h: { ar: "ماذا تفحص في النخلة عند الاستلام", en: "What to check on a palm at delivery" },
+        body: {
+          ar: "عند وصول النخيل افحص: سلامة الجذع من الثقوب والإفرازات والتشققات، وقلب النخلة (الجمارة) وأن السعف الأوسط حي، وتماسك كتلة الجذور والتربة حولها، ومطابقة الارتفاع للطلب. يُربط السعف عادة أثناء النقل لحمايته، ويُفك تدريجياً بعد الزراعة والري.",
+          en: "When palms arrive, check the trunk for holes, oozing and splits, that the crown and central fronds are alive, that the root ball and surrounding soil hold together, and that height matches the order. Fronds are usually tied up for transport to protect them and released gradually after planting and watering.",
+        },
+      },
+      {
+        h: { ar: "بعد الزراعة", en: "After planting" },
+        body: {
+          ar: "تحتاج النخلة المنقولة إلى ري منتظم وغزير في الأسابيع الأولى، وتدعيم يمنع ميلانها مع الرياح حتى تثبت جذورها. ننصح بمتابعة الري يومياً في الصيف خلال الفترة الأولى، وبفحص الدعامات بعد أي رياح قوية.",
+          en: "A transplanted palm needs regular, generous watering in the first weeks and bracing to stop it leaning in the wind until its roots establish. We recommend daily irrigation checks in summer during this period, and checking the braces after any strong wind.",
         },
       },
     ],
@@ -269,7 +297,7 @@ export const SERVICES: Service[] = [
     metaTitle: { ar: "زراعة أشجار ونخيل للمشاريع في الرياض", en: "Tree & Palm Planting for Projects in Riyadh" },
     metaDescription: {
       ar: "زراعة الأشجار والنخيل والشتلات للمشاريع: حفر الجور، تجهيز التربة، الزراعة، التدعيم وربط الري، للمقاولين والشركات في الرياض وخارجها. اطلب عرض سعر.",
-      en: "Planting of trees, palms and seedlings for projects: pit excavation, soil preparation, planting, staking and irrigation connection for contractors and businesses in Riyadh.",
+      en: "Tree, palm and seedling planting for projects in Riyadh: pits, soil mix, planting, staking and irrigation connection for contractors and businesses.",
     },
     h1: { ar: "زراعة الأشجار والنخيل للمشاريع", en: "Tree and palm planting for projects" },
     answer: {
@@ -301,6 +329,13 @@ export const SERVICES: Service[] = [
         body: {
           ar: "الزراعة في الصيف ممكنة بشروط: توريد على دفعات قصيرة، وزراعة في الصباح الباكر أو المساء، وري أول مباشرة بعد الزراعة، وشبكة ري جاهزة قبل وصول الأشجار. إذا لم تكن الشبكة جاهزة، نرتب الري المؤقت حتى ربطها.",
           en: "Summer planting is possible under conditions: short phased deliveries, planting early in the morning or in the evening, a first watering right after planting, and an irrigation network ready before trees arrive. If the network is not ready, we arrange temporary watering until it is connected.",
+        },
+      },
+      {
+        h: { ar: "تسلسل العمل في الموقع", en: "The sequence on site" },
+        body: {
+          ar: "نبدأ بتحديد مواقع الأشجار على الأرض حسب المخطط، ثم حفر الجور وفحص تصريف الماء فيها، ثم تجهيز خلطة التربة. بعدها تُنزَّل الأشجار قرب جورها، وتُزرع على منسوبها الصحيح، وتُردم وتُدك التربة حولها، ثم تُدعّم وتُروى مباشرة. في النهاية تُربط بشبكة الري ونوثّق المنطقة بالصور قبل تسليمها.",
+          en: "We start by setting out tree positions on the ground from the drawing, then dig the pits and check them for drainage, then prepare the soil mix. Trees are then placed next to their pits, planted at the correct level, backfilled and firmed, staked and watered straight away. Finally they are connected to the irrigation network and the area is documented with photos before handover.",
         },
       },
     ],
@@ -341,7 +376,7 @@ export const SERVICES: Service[] = [
     metaTitle: { ar: "تنسيق حدائق للمشاريع والشركات في الرياض", en: "Landscaping for Projects & Businesses in Riyadh" },
     metaDescription: {
       ar: "تنفيذ أعمال تنسيق الحدائق (اللاندسكيب) للشركات والمقاولين والمجمعات في الرياض وخارجها: توريد وزراعة وري ومسطحات خضراء حسب المخطط. اطلب عرض سعر.",
-      en: "Landscaping (softscape) works for businesses, contractors and compounds in Riyadh and beyond: plant supply, planting, irrigation and green areas to the drawings. Request a quote.",
+      en: "Softscape landscaping for businesses, contractors and compounds in Riyadh and beyond: plant supply, planting, irrigation and green areas. Get a quote.",
     },
     h1: { ar: "تنسيق الحدائق للمشاريع والشركات", en: "Landscaping for projects and businesses" },
     answer: {
@@ -373,6 +408,13 @@ export const SERVICES: Service[] = [
         body: {
           ar: "كثير من المقاولين الرئيسيين يسندون بند الزراعة والري لمقاول متخصص. نعمل تحت إشراف المقاول الرئيسي وبرنامجه، ونلتزم بمتطلبات السلامة في الموقع، ونرسل تقارير تقدم بالصور حسب الطلب.",
           en: "Many main contractors sublet the planting and irrigation item to a specialist. We work under the main contractor's supervision and programme, follow site safety requirements, and send photo progress reports on request.",
+        },
+      },
+      {
+        h: { ar: "ما الذي يحدد تكلفة بند اللاندسكيب", en: "What drives the cost of a landscape package" },
+        body: {
+          ar: "أكبر عوامل التكلفة: مقاسات الأشجار ونوعها، ونسبة المسطحات الخضراء، وطبيعة التربة وحاجتها للاستبدال أو التحسين، وطول خطوط الري ونوع التحكم، والجدول الزمني وعدد الدفعات. تقليل مقاس الأشجار درجة واحدة أو اختيار أصناف محلية قليلة الماء قد يغيّر التكلفة كثيراً دون تغيير الشكل العام، ونوضح هذه الخيارات في عرض السعر.",
+          en: "The biggest cost drivers are tree sizes and species, the share of green area, the soil and whether it needs replacing or improving, the length of irrigation lines and type of control, and the programme and number of phases. Dropping tree sizes by one grade, or choosing native low-water species, can change the cost a lot without changing the overall look; we set out these options in the quotation.",
         },
       },
     ],
@@ -413,7 +455,7 @@ export const SERVICES: Service[] = [
     metaTitle: { ar: "تركيب شبكات ري للمشاريع بالرياض | ري بالتنقيط", en: "Irrigation Installation in Riyadh | Drip Irrigation" },
     metaDescription: {
       ar: "تركيب شبكات الري بالتنقيط والرشاشات للمشاريع والشركات في الرياض وخارجها: خطوط رئيسية وفرعية، نقاطات، صمامات ووحدات تحكم حسب المخطط. اطلب عرض سعر.",
-      en: "Drip and sprinkler irrigation installed for projects and businesses in Riyadh and beyond: main and lateral lines, drippers, valves and controllers to the drawings. Request a quote.",
+      en: "Drip and sprinkler irrigation for projects in Riyadh and beyond: main and lateral lines, drippers, valves and controllers to the drawings. Get a quote.",
     },
     h1: { ar: "تركيب شبكات الري للمشاريع في الرياض", en: "Irrigation installation for projects in Riyadh" },
     answer: {
@@ -445,6 +487,13 @@ export const SERVICES: Service[] = [
         body: {
           ar: "أفضل ترتيب في المشاريع أن تكون الخطوط الرئيسية جاهزة ومختبرة قبل وصول الأشجار، بحيث تُروى كل شجرة فور زراعتها. هذا الترتيب يقلل خسائر الأشجار، خاصة في الصيف، ويقلل الحاجة للري المؤقت بالصهاريج.",
           en: "The best order on a project is to have main lines installed and tested before the trees arrive, so every tree is watered as soon as it is planted. This reduces tree losses, especially in summer, and cuts the need for temporary watering by tanker.",
+        },
+      },
+      {
+        h: { ar: "ماذا تفحص عند تسليم شبكة الري", en: "What to check at irrigation handover" },
+        body: {
+          ar: "قبل استلام الشبكة اطلب تشغيل كل محبس على حدة، وتأكد من وصول الماء لكل شجرة وعدم وجود تسريب ظاهر في الوصلات، وأن الضغط مناسب في آخر الخط كما في أوله. واطلب جدول الري المبرمج في وحدة التحكم ومخططاً يوضح مسار الخطوط ومواقع المحابس لفريق الصيانة.",
+          en: "Before accepting the network, ask for each valve to be run on its own, check that water reaches every tree with no visible leaks at the fittings, and that pressure at the end of a line is adequate as at its start. Ask for the schedule programmed in the controller and an as-built sketch showing line routes and valve locations for the maintenance team.",
         },
       },
     ],

@@ -68,6 +68,8 @@ Not buyers (filter out): job seekers, students, single-plant home shoppers, "how
 | Q10 | Any projects we may name (with permission) and photos of planted sites | Projects page; nothing published until confirmed in writing | CONFIRM |
 | Q11 | May we say "sister company of Gulf Orbit" and link the two sites? | Entity disambiguation and trust; cross-links | CONFIRM |
 | Q12 | Do we grow-to-order / contract-grow for large projects? | Strong B2B differentiator seen at competitors | CONFIRM |
+| Q14 | The v0 copy promises two process steps: **photos of the selected trees before loading**, and **photo-documented handover per area**. Can operations always do these? If not, we remove them | They are on every service page | CONFIRM |
+| Q15 | Brand logo and colours (the site uses a placeholder leaf mark and green palette) | Header, favicon, OG image, GBP | CONFIRM |
 | Q13 | Social accounts (Instagram, TikTok, X, YouTube, LinkedIn) to create or link | `sameAs`, off-site plan | CONFIRM |
 
 ## Owner decisions
