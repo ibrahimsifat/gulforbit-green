@@ -1,4 +1,4 @@
-import { Phone } from "lucide-react";
+import { IconPhone as Phone } from "@/components/icons";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { COMPANY, telHref } from "@/config/company";

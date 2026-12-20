@@ -151,14 +151,14 @@ export const GALLERY: { image: string; alt: L }[] = [
  * "طلح ملحي" stays Arabic-only by owner decision. No water-need or size claims
  * until the owner supplies sizes.
  */
-export const AVAILABLE_SPECIES: { ar: string; en: string; botanical?: string; use: "shade" | "flowering" }[] = [
-  { ar: "لسان العصفور", en: "Ash tree", botanical: "Fraxinus", use: "shade" },
-  { ar: "طلح ملحي", en: "Talh Malhi (salt-tolerant Acacia)", use: "shade" },
-  { ar: "أكاسيا", en: "Acacia", botanical: "Acacia", use: "shade" },
-  { ar: "لوز هندي", en: "Indian almond", botanical: "Terminalia catappa", use: "shade" },
-  { ar: "بروسوبس", en: "Prosopis", botanical: "Prosopis", use: "shade" },
-  { ar: "نيم", en: "Neem", botanical: "Azadirachta indica", use: "shade" },
-  { ar: "تيكوما", en: "Tecoma", botanical: "Tecoma stans", use: "flowering" },
-  { ar: "جاكرندا", en: "Jacaranda", botanical: "Jacaranda mimosifolia", use: "flowering" },
-  { ar: "لبخ (لبق)", en: "Lebbek tree", botanical: "Albizia lebbeck", use: "shade" },
+export const AVAILABLE_SPECIES: { slug: string; ar: string; en: string; botanical?: string; use: "shade" | "flowering"; form: "round" | "umbrella" | "oval" | "tiered" | "flowering"; flower?: string }[] = [
+  { slug: "ash", ar: "لسان العصفور", en: "Ash tree", botanical: "Fraxinus", use: "shade", form: "oval" },
+  { slug: "talh-malhi", ar: "طلح ملحي", en: "Talh Malhi (salt-tolerant Acacia)", use: "shade", form: "umbrella" },
+  { slug: "acacia", ar: "أكاسيا", en: "Acacia", botanical: "Acacia", use: "shade", form: "umbrella" },
+  { slug: "indian-almond", ar: "لوز هندي", en: "Indian almond", botanical: "Terminalia catappa", use: "shade", form: "tiered" },
+  { slug: "prosopis", ar: "بروسوبس", en: "Prosopis", botanical: "Prosopis", use: "shade", form: "umbrella" },
+  { slug: "neem", ar: "نيم", en: "Neem", botanical: "Azadirachta indica", use: "shade", form: "round" },
+  { slug: "tecoma", ar: "تيكوما", en: "Tecoma", botanical: "Tecoma stans", use: "flowering", form: "flowering", flower: "#E9B949" },
+  { slug: "jacaranda", ar: "جاكرندا", en: "Jacaranda", botanical: "Jacaranda mimosifolia", use: "flowering", form: "flowering", flower: "#9B7BD0" },
+  { slug: "lebbek", ar: "لبخ (لبق)", en: "Lebbek tree", botanical: "Albizia lebbeck", use: "shade", form: "umbrella" },
 ];

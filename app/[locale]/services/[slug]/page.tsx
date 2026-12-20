@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check } from "lucide-react";
+import { IconCheck as Check } from "@/components/icons";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBand } from "@/components/Cta";
 import { FaqList, faqSchema } from "@/components/Faq";

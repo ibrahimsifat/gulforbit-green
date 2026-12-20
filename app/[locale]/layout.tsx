@@ -4,14 +4,18 @@ import type React from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MobileBar } from "@/components/MobileBar";
+import { Motion } from "@/components/Motion";
+import { RequestDrawer } from "@/components/request/RequestDrawer";
+import { RequestListProvider } from "@/components/request/RequestList";
 import { UI } from "@/content/site";
 import type { Locale } from "@/lib/i18n";
 import { SEO_CONFIG, isLocale } from "@/lib/seo";
 import "../globals.css";
 
+// Preload only the current locale's heading + body fonts (LCP text).
 const FONT_PRELOADS: Record<Locale, string[]> = {
-  ar: ["/fonts/noto-kufi-arabic-v27-arabic.woff2"],
-  en: ["/fonts/inter-v20-latin.woff2"],
+  ar: ["/fonts/alexandria-arabic-500-700.woff2", "/fonts/plex-arabic-arabic-400.woff2"],
+  en: ["/fonts/alexandria-latin-500-700.woff2", "/fonts/plex-sans-latin-400-600.woff2"],
 };
 
 export const viewport: Viewport = { themeColor: "#1d5e33", width: "device-width", initialScale: 1 };
@@ -35,20 +39,26 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!isLocale(locale)) notFound();
   const meta = SEO_CONFIG.localeMetadata[locale];
   return (
-    <html lang={meta.lang} dir={meta.dir}>
+    <html lang={meta.lang} dir={meta.dir} suppressHydrationWarning>
       <head>
+        {/* Lets CSS hide [data-reveal] content only when JS will reveal it. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         {FONT_PRELOADS[locale].map((f) => (
           <link key={f} rel="preload" href={f} as="font" type="font/woff2" crossOrigin="anonymous" />
         ))}
       </head>
       <body className="font-sans">
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:p-2">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded focus:rounded-tag focus:bg-white focus:p-3">
           {UI.skip[locale]}
         </a>
-        <Header locale={locale} />
-        <main id="main">{children}</main>
-        <Footer locale={locale} />
-        <MobileBar locale={locale} />
+        <RequestListProvider>
+          <Header locale={locale} />
+          <main id="main">{children}</main>
+          <Footer locale={locale} />
+          <MobileBar locale={locale} />
+          <RequestDrawer locale={locale} />
+        </RequestListProvider>
+        <Motion />
       </body>
     </html>
   );

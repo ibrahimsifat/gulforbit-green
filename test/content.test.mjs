@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { SERVICES } from "../content/services.ts";
 import { HOME, HOME_FAQS, UI, TREE_CATEGORIES, GALLERY, PROCESS } from "../content/site.ts";
 import { BANNED_CLAIMS } from "../scripts/banned-claims.mjs";
+import { HOME_V1 } from "../content/home.ts";
 
 const words = (s) => s.split(/\s+/).filter(Boolean).length;
 const text = (svc, l) =>
@@ -14,7 +15,7 @@ const text = (svc, l) =>
 const FLOOR = { ar: 300, en: 400 };
 
 test("no banned or unevidenced claims anywhere in content", () => {
-  const all = JSON.stringify({ SERVICES, HOME, HOME_FAQS, UI, TREE_CATEGORIES, GALLERY, PROCESS });
+  const all = JSON.stringify({ SERVICES, HOME, HOME_FAQS, UI, TREE_CATEGORIES, GALLERY, PROCESS, HOME_V1 });
   for (const re of BANNED_CLAIMS) assert.ok(!re.test(all), `banned phrase matched: ${re}`);
 });
 

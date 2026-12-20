@@ -1,16 +1,27 @@
 import type { Locale } from "@/lib/i18n";
 
-/** Placeholder wordmark until the owner supplies the brand logo. */
-export function Logo({ locale }: { locale: Locale }) {
+/** Interim wordmark until the owner's logo arrives (DESIGN-PLAN §10). */
+export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
   return (
-    <span className="flex items-center gap-2">
-      <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden>
-        <circle cx="16" cy="16" r="15" fill="#1d5e33" />
-        <path d="M16 25V13m0 0c0-4 3-6 7-6-0.5 4-3 6-7 6Zm0 4c0-3.5-2.5-5.5-6-5.5.5 3.5 2.5 5.5 6 5.5Z" stroke="#dcefdf" strokeWidth="1.8" fill="none" strokeLinecap="round" />
-      </svg>
+    <svg viewBox="0 0 40 40" className={className} aria-hidden>
+      <rect width="40" height="40" rx="10" fill="#0E3B2C" />
+      <path d="M20 31V17" stroke="#A8D98A" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M20 18c0-5.2 3.6-8.5 9-8.5 0 5.2-3.6 8.5-9 8.5Z" fill="#A8D98A" />
+      <path d="M20 22.5c0-4.2-2.9-6.8-7.3-6.8 0 4.2 2.9 6.8 7.3 6.8Z" fill="#3E9B5B" />
+      <path d="M12 31h16" stroke="#A8D98A" strokeOpacity=".5" strokeWidth="2" strokeLinecap="round" strokeDasharray="0.1 4" />
+    </svg>
+  );
+}
+
+export function Logo({ locale, tone = "dark" }: { locale: Locale; tone?: "dark" | "light" }) {
+  const main = tone === "dark" ? "text-forest-900" : "text-white";
+  const sub = tone === "dark" ? "text-sap-600" : "text-leaf-300";
+  return (
+    <span className="flex items-center gap-2.5">
+      <LogoMark />
       <span className="whitespace-nowrap leading-tight">
-        <span className="block text-base font-bold text-leaf-900">{locale === "ar" ? "جلف أوربت جرين" : "Gulf Orbit Green"}</span>
-        <span className="block text-[11px] text-leaf-700">{locale === "ar" ? "توريد نباتات وتنسيق حدائق" : "Plant supply & landscaping"}</span>
+        <span className={`block font-display text-[17px] font-bold ${main}`}>{locale === "ar" ? "جلف أوربت جرين" : "Gulf Orbit Green"}</span>
+        <span className={`block text-[11px] font-medium ${sub}`}>{locale === "ar" ? "توريد الأشجار وتنسيق الحدائق" : "Trees, planting & landscaping"}</span>
       </span>
     </span>
   );

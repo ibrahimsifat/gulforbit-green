@@ -5,7 +5,6 @@ const base = {
   poweredByHeader: false,
   trailingSlash: false,
   images: { unoptimized: true },
-  experimental: { optimizePackageImports: ["lucide-react"] },
 };
 
 // Production is a static export; scripts/finalize-export.mjs moves the Arabic
