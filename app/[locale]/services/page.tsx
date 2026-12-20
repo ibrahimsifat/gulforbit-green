@@ -4,6 +4,9 @@ import { ProcessTimeline } from "@/components/ProcessTimeline";
 import { ServiceRows } from "@/components/ServiceRows";
 import { HOME_V1 as H } from "@/content/home";
 import { UI } from "@/content/site";
+import { SERVICES } from "@/content/services";
+import { JsonLd } from "@/components/JsonLd";
+import { itemListSchema } from "@/lib/seo/itemlist";
 import { getLocale, type LocaleParams } from "@/lib/page";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -29,6 +32,7 @@ export default async function ServicesPage({ params }: LocaleParams) {
   const locale = await getLocale(params);
   return (
     <>
+      <JsonLd data={itemListSchema(locale, T.h1[locale], SERVICES.map((sv) => ({ name: sv.name[locale], path: `services/${sv.slug}` })))} />
       <PageHero locale={locale} crumbs={[{ name: UI.nav.services[locale], path: "services" }]} eyebrow={H.servicesEyebrow[locale]} title={T.h1[locale]} intro={T.intro[locale]} image="drip-irrigated-rows" />
       <section className="container mt-8" aria-label={T.h1[locale]}>
         <ServiceRows locale={locale} Hn="h2" />

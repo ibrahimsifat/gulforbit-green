@@ -42,7 +42,7 @@ export function Gallery({ photos, locale }: { photos: Photo[]; locale: Locale })
           <li key={p.image} className="mb-3 break-inside-avoid" data-reveal style={{ ["--i" as string]: n % 4 }}>
             <button type="button" onClick={() => setI(n)} className="group relative block w-full overflow-hidden rounded-media" aria-label={`${t.open}: ${p.alt[locale]}`}>
               <Img name={p.image} alt={p.alt[locale]} sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" className="w-full transition-transform duration-500 group-hover:scale-[1.04]" />
-              <span className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-forest-900/90 to-transparent p-3 pt-8 text-start text-sm text-white transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0">{p.alt[locale]}</span>
+              <span aria-hidden className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-forest-900/90 to-transparent p-3 pt-8 text-start text-sm text-white transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0">{p.alt[locale]}</span>
             </button>
           </li>
         ))}

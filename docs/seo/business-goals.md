@@ -58,6 +58,7 @@ Not buyers (filter out): job seekers, students, single-plant home shoppers, "how
 | F11 | Delivery cities | الرياض والخرج وخارجهما | Riyadh, Al-Kharj and beyond | Only Al-Kharj is named; other cities case by case | Owner answer | 2026-12-20 |
 | F12 | Photos before loading | نرسل صوراً حديثة للأشجار المختارة قبل التحميل | We send recent photos of the selected trees before loading | Every order | Owner answer | 2026-12-20 |
 | F14 | Species in stock | لسان العصفور، طلح ملحي، أكاسيا، لوز هندي، بروسوبس، نيم، تيكوما، جاكرندا، لبخ | Ash, Talh Malhi, Acacia, Indian almond, Prosopis, Neem, Tecoma, Jacaranda, Lebbek | Sizes pending. Owner wrote يوكوما → تيكوما, بوسروبط → بروسوبس (confirmed); طلح ملحي Arabic-only | Owner list (photo of note) | 2026-12-20 |
+| F15 | Full catalogue and services | 30 species (content/species.ts) and 10 services incl. grass, maintenance, tree relocation, soil & fertiliser | | Owner: "we have all competitor have" and "if you need to change our services and plants and add plants you can add". Sizes per species still pending; confirm any species not actually stocked so it can be removed | Owner message | 2026-12-20 |
 | F13 | Photo-documented handover | كل منطقة تُسلَّم بصور | Each area is handed over with photos | Planting/landscaping orders | Owner answer | 2026-12-20 |
 
 ## Pending evidence: CONFIRM before publishing (owner questions)
@@ -77,6 +78,8 @@ Not buyers (filter out): job seekers, students, single-plant home shoppers, "how
 | Q11 ✅ F7/F8 | May we say "sister company of Gulf Orbit" and link the two sites? | Entity disambiguation and trust; cross-links | CONFIRM |
 | Q12 | Do we grow-to-order / contract-grow for large projects? | Strong B2B differentiator seen at competitors | CONFIRM |
 | Q14 ✅ F12/F13 | The v0 copy promises two process steps: **photos of the selected trees before loading**, and **photo-documented handover per area**. Can operations always do these? If not, we remove them | They are on every service page | CONFIRM |
+| Q16 | Confirm which tree "لسان العصفور" is (we show Fraxinus / Ash; Bing searches pair the name with "فيكس") | Correct botanical name on the species page | CONFIRM |
+| Q17 | Review the 30-species list in content/species.ts and strike any species not stocked | No page for a species we can't supply | CONFIRM |
 | Q15 | Brand logo and colours (the site uses a placeholder leaf mark and green palette) | Header, favicon, OG image, GBP | CONFIRM |
 | Q13 | Social accounts (Instagram, TikTok, X, YouTube, LinkedIn) to create or link | `sameAs`, off-site plan | CONFIRM |
 

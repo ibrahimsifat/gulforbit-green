@@ -57,7 +57,7 @@ export function StepRequest({ locale }: { locale: Locale }) {
         <span>{t.step} <span className="num">{step + 1}</span> {t.of} <span className="num">{t.steps.length}</span></span>
         <span className="text-sap-600">{t.steps[step]}</span>
       </div>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-shoot-100" role="progressbar" aria-valuemin={1} aria-valuemax={t.steps.length} aria-valuenow={step + 1}>
+      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-shoot-100" role="progressbar" aria-label={`${t.step} ${step + 1} ${t.of} ${t.steps.length}`} aria-valuemin={1} aria-valuemax={t.steps.length} aria-valuenow={step + 1}>
         <div className="h-full rounded-full bg-sap-500 transition-[width] duration-500 ease-grow" style={{ width: `${((step + 1) / t.steps.length) * 100}%` }} />
       </div>
       <ol className="mt-4 hidden gap-2 sm:flex">

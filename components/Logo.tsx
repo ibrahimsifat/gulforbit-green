@@ -15,7 +15,7 @@ export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
 
 export function Logo({ locale, tone = "dark" }: { locale: Locale; tone?: "dark" | "light" }) {
   const main = tone === "dark" ? "text-forest-900" : "text-white";
-  const sub = tone === "dark" ? "text-sap-600" : "text-leaf-300";
+  const sub = tone === "dark" ? "text-forest-700" : "text-leaf-300";
   return (
     <span className="flex items-center gap-2.5">
       <LogoMark />

@@ -27,14 +27,14 @@ export const HOME_V1 = {
   servicesEyebrow: { ar: "الخدمات", en: "Services" },
   servicesTitle: { ar: "من الشتلة حتى آخر نقطة ري", en: "From the seedling to the last drip emitter" },
   servicesIntro: {
-    ar: "ثلاث خدمات توريد من مخزون المشتل، وثلاث خدمات تنفيذ في الموقع. اطلب واحدة أو اجمعها في طلب واحد ومورد واحد.",
-    en: "Three supply services from nursery stock, and three installation services on site. Order one, or combine them with one supplier.",
+    ar: "خدمات توريد من مخزون المشتل: أشجار ونخيل وشتلات ونجيل وتربة، وخدمات تنفيذ في الموقع: زراعة وتنسيق وري ونقل أشجار وصيانة. اطلب واحدة أو اجمعها مع مورد واحد.",
+    en: "Supply from nursery stock: trees, palms, seedlings, grass and soil. On-site work: planting, landscaping, irrigation, tree relocation and maintenance. Order one, or combine them with one supplier.",
   },
   supplyLabel: { ar: "التوريد", en: "Supply" },
   installLabel: { ar: "التنفيذ في الموقع", en: "On-site work" },
   allServices: { ar: "كل الخدمات", en: "All services" },
   speciesEyebrow: { ar: "متوفر الآن", en: "In stock now" },
-  speciesTitle: { ar: "أصناف في مشتلنا اليوم", en: "Species at our nursery today" },
+  speciesTitle: { ar: "من أصناف مشتلنا", en: "From our nursery" },
   speciesIntro: {
     ar: "أضف الأصناف التي تحتاجها إلى قائمة الطلب، وحدد الكمية والمقاس، ثم أرسلها كرسالة واحدة. نؤكد المقاسات المتاحة مع صور حديثة.",
     en: "Add the species you need to your request list, set quantity and size, and send it as one message. We confirm available sizes with recent photos.",

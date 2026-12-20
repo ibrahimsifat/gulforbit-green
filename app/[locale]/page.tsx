@@ -17,6 +17,8 @@ import { getLocale, type LocaleParams } from "@/lib/page";
 import { createPageMetadata } from "@/lib/seo";
 import { entityGraph } from "@/lib/seo/entity";
 
+/** Home shows ten, one or two per category; the full list is on /trees. */
+const FEATURED = ["neem", "sidr", "ghaf", "olive", "poinciana", "tecoma", "washingtonia", "bougainvillea", "duranta", "paspalum"];
 const TRUST_ICONS = { pin: IconPin, camera: IconCameraLeaf, truck: IconTruckTree, building: IconBuilding } as const;
 
 export async function generateMetadata({ params }: LocaleParams) {
@@ -32,6 +34,10 @@ export default async function HomePage({ params }: LocaleParams) {
     <>
       <JsonLd data={entityGraph(locale)} />
       <JsonLd data={faqSchema(HOME_FAQS, locale)} />
+
+      {/* Hero image preloads: React 19 hoists these to <head>; media picks one per device. */}
+      <link rel="preload" as="image" media="(max-width: 767px)" imageSrcSet="/images/nursery/nursery-row-shade-trees-480.webp 480w, /images/nursery/nursery-row-shade-trees-960.webp 960w" imageSizes="100vw" fetchPriority="high" />
+      <link rel="preload" as="image" media="(min-width: 768px)" href="/images/nursery/hero-wide-1200.webp" fetchPriority="high" />
 
       {/* 1 — Hero */}
       <section className="relative isolate overflow-hidden bg-forest-900 text-white">
@@ -101,10 +107,10 @@ export default async function HomePage({ params }: LocaleParams) {
               <h2 id="sp-title" className="mt-3 text-display-lg font-bold">{H.speciesTitle[locale]}</h2>
               <p className="mt-4 text-bark-700">{H.speciesIntro[locale]}</p>
             </div>
-            <Link href={href(locale, "trees")} className="link-grow inline-flex items-center gap-1.5 font-semibold text-sap-600">{H.speciesAll[locale]} <IconArrow className="h-4 w-4" /></Link>
+            <Link href={href(locale, "trees")} className="link-grow inline-flex items-center gap-1.5 font-semibold text-sap-600">{H.speciesAll[locale]} (<span className="num">{AVAILABLE_SPECIES.length}</span>) <IconArrow className="h-4 w-4" /></Link>
           </div>
           <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {AVAILABLE_SPECIES.map((sp, i) => <SpeciesCard key={sp.slug} sp={sp} locale={locale} i={i} />)}
+            {FEATURED.map((slug, i) => <SpeciesCard key={slug} sp={AVAILABLE_SPECIES.find((x) => x.slug === slug)!} locale={locale} i={i} />)}
           </ul>
         </div>
       </section>

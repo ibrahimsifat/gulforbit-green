@@ -64,7 +64,7 @@ export function Header({ locale }: { locale: Locale }) {
     <header className={`sticky top-0 z-40 transition-[background-color,box-shadow] duration-300 ${scrolled || mega ? "bg-sand-50/95 shadow-[0_1px_0_rgba(14,59,44,0.08)] backdrop-blur" : "bg-sand-100"}`}>
       <div ref={megaRef} className="relative">
         <div className={`container flex items-center justify-between gap-4 transition-[height] duration-300 ${scrolled ? "h-16" : "h-[76px]"}`}>
-          <Link href={href(locale)} aria-label={locale === "ar" ? COMPANY.nameAr : COMPANY.name}>
+          <Link href={href(locale)}>
             <Logo locale={locale} />
           </Link>
 
@@ -85,14 +85,14 @@ export function Header({ locale }: { locale: Locale }) {
             <a href={telHref} data-event="phone_click" dir="ltr" className="hidden items-center gap-1.5 whitespace-nowrap rounded-tag px-2 py-2 text-sm font-semibold text-forest-800 hover:bg-shoot-100 xl:inline-flex">
               <IconPhone className="h-4 w-4 text-sap-500" /> <span className="num">{locale === "ar" ? COMPANY.phoneLocal : COMPANY.phone}</span>
             </a>
-            <button type="button" onClick={() => setOpen(true)} className="relative inline-flex h-11 items-center gap-1.5 rounded-tag px-2.5 text-sm font-semibold text-forest-800 hover:bg-shoot-100" aria-label={`${T.list[locale]} (${items.length})`}>
+            <button type="button" onClick={() => setOpen(true)} className="relative inline-flex h-11 items-center gap-1.5 rounded-tag px-2.5 text-sm font-semibold text-forest-800 hover:bg-shoot-100">
               <span className="relative">
                 <IconList className="h-6 w-6 text-sap-500" />
                 <span key={bump} className={`num absolute -top-2 -end-2.5 grid h-5 min-w-5 place-items-center rounded-full px-1 text-[11px] font-bold ${items.length ? "pop bg-sap-500 text-white" : "bg-forest-700/10 text-forest-800"}`}>
                   {items.length}
                 </span>
               </span>
-              <span className="hidden whitespace-nowrap ps-1.5 xl:inline">{T.list[locale]}</span>
+              <span className="sr-only xl:not-sr-only xl:whitespace-nowrap xl:ps-1.5">{T.list[locale]}</span>
             </button>
             <Link href={href(locale, "request-quote")} className="btn-primary hidden min-h-[44px] whitespace-nowrap text-sm md:inline-flex">
               {UI.nav.quote[locale]}

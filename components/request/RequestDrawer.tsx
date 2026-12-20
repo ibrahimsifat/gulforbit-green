@@ -62,9 +62,15 @@ export function RequestDrawer({ locale }: { locale: Locale }) {
           )}
         </div>
         <footer className="space-y-2 border-t border-forest-700/10 px-5 py-4">
-          <a href={items.length ? href : undefined} aria-disabled={!items.length} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" className={`btn-whatsapp w-full ${items.length ? "" : "pointer-events-none opacity-50"}`}>
-            <IconWhatsApp className="h-5 w-5" /> {t.send}
-          </a>
+          {items.length ? (
+            <a href={href} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" className="btn-whatsapp w-full">
+              <IconWhatsApp className="h-5 w-5" /> {t.send}
+            </a>
+          ) : (
+            <button type="button" disabled className="btn-whatsapp w-full cursor-not-allowed opacity-50">
+              <IconWhatsApp className="h-5 w-5" /> {t.send}
+            </button>
+          )}
           <div className="flex items-center justify-between text-xs text-bark-500">
             <span>{t.hint}</span>
             {items.length > 0 && <button type="button" onClick={clear} className="underline hover:text-forest-900">{t.clear}</button>}

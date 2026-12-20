@@ -10,7 +10,7 @@ export type Faq = { q: L; a: L };
 
 export type Service = {
   slug: string;
-  icon: "sprout" | "trees" | "palm" | "shovel" | "flower" | "droplets";
+  icon: "sprout" | "trees" | "palm" | "shovel" | "flower" | "droplets" | "grass" | "shears" | "relocate" | "soil";
   image: string;
   /** Short name used in cards, nav and breadcrumbs. */
   name: L;
@@ -30,7 +30,7 @@ export type Service = {
   waMessage: L;
 };
 
-export const SERVICES: Service[] = [
+const CORE_SERVICES: Service[] = [
   {
     slug: "plant-supply",
     icon: "sprout",
@@ -527,5 +527,9 @@ export const SERVICES: Service[] = [
     waMessage: { ar: "مرحباً، أطلب عرض سعر لتركيب شبكة ري لمشروع.", en: "Hello, I'd like a quote for irrigation installation on a project." },
   },
 ];
+
+import { EXTRA_SERVICES } from "./services-extra.ts";
+
+export const SERVICES: Service[] = [...CORE_SERVICES, ...EXTRA_SERVICES];
 
 export const serviceBySlug = (slug: string) => SERVICES.find((s) => s.slug === slug);

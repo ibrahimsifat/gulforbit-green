@@ -23,7 +23,9 @@ and send an actionable request for work we can fulfil? If not, it does not proce
 
 - Next.js 16 App Router, static export (`output: "export"`), Tailwind 3, no CMS
 - Locales: Arabic default **unprefixed** (`app/[locale]` with `ar`, hoisted to `/` by `scripts/finalize-export.mjs`), English at `/en`. x-default = Arabic. Dev server maps `/x` → `/ar/x` with rewrites
-- Content: `content/services.ts` (6 service pages, AR+EN side by side), `content/site.ts` (home, FAQ, catalogue, gallery)
+- Content: `content/services.ts` + `content/services-extra.ts` (10 services), `content/species.ts` (30 species, one page each at `/trees/<slug>`), `content/home.ts`, `content/site.ts`
+- Design system: docs/design/DESIGN-PLAN.md; custom icons in `components/icons/`; motion in `app/globals.css` + `components/Motion.tsx`
+- Latest SEO/AI-search review and spam-policy self-check: docs/research/seo-geo-review-2026-12-20.md
 - NAP: `config/company.ts` only. SEO helpers: `lib/seo/*` (metadata, hreflang, entity graph with stable `@id`)
 - Photos: `public/images/nursery/<name>-{480,960}.webp`, rendered by `components/Img.tsx`
 - Hosting: Cloudflare Workers static assets (`wrangler.toml`), `out/_redirects` and `out/_headers` from the export script
@@ -37,6 +39,8 @@ pnpm build                                  # next build + finalize-export
 pnpm start                                  # serves out/ on :3456 (scripts/serve.mjs)
 node scripts/seo-crawl.mjs http://localhost:3456   # crawl gate; ALWAYS local
 pnpm dev                                    # :3002
+node --experimental-strip-types scripts/make-llms.mjs   # regenerate public/llms.txt after content changes
+node scripts/make-contact-assets.mjs        # regenerate WhatsApp QR + vCard after NAP changes
 ```
 
 ## Rules

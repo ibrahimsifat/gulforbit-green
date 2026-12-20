@@ -18,7 +18,8 @@ const config: Config = {
         sand: { 50: "#FBF8F2", 100: "#F6F1E7", 200: "#EDE4D2", 300: "#E2CFA6", 500: "#C9A66B" },
         clay: { 400: "#C9A26B" },
         bark: { 700: "#4A3B2E", 500: "#7A6652" },
-        whatsapp: { DEFAULT: "#1F9D55", dark: "#178246" },
+        // Darker than WhatsApp brand green so white text passes WCAG AA (≥4.5:1).
+        whatsapp: { DEFAULT: "#167C45", dark: "#11643A" },
       },
       fontFamily: {
         sans: ["var(--font-body)", "system-ui", "sans-serif"],

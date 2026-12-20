@@ -33,7 +33,7 @@ export function PhotoGuide({ locale, alt }: { locale: Locale; alt: string }) {
               type="button"
               onClick={() => setActive(n)}
               aria-pressed={on}
-              aria-label={s.t[locale]}
+              aria-label={`${n + 1}. ${s.t[locale]}`}
               className="absolute -translate-x-1/2 -translate-y-1/2"
               style={{ left: `${s.x}%`, top: `${s.y}%` }}
             >

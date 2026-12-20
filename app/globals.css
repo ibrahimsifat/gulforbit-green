@@ -19,7 +19,7 @@ summary::-webkit-details-marker { display: none; }
 
 /* ---- Components ---------------------------------------------------------- */
 @layer components {
-  .eyebrow { @apply inline-flex items-center gap-2 text-sm font-semibold text-sap-600; }
+  .eyebrow { @apply inline-flex items-center gap-2 text-sm font-semibold text-forest-700; }
   .eyebrow::before { content: ""; @apply h-px w-8 bg-sap-500; }
   .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-tag px-5 font-semibold transition-colors duration-200; }
   .btn-primary { @apply btn bg-forest-700 text-white hover:bg-forest-900; }

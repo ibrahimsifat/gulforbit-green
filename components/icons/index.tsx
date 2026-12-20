@@ -68,6 +68,35 @@ export const IconDrip = (p: P) => (
   </Svg>
 );
 
+export const IconGrass = (p: P) => (
+  <Svg {...p}>
+    <path d="M3 20h18" />
+    <path d="M5 20c0-3 .6-6 2-8M9 20c0-4 .3-8 1.5-11M13 20c.2-3.5 1-7 3-10M17 20c.3-2.5 1.2-5 3-7" />
+    <path d="M3 20c2-1.5 16-1.5 18 0" {...duo} />
+  </Svg>
+);
+export const IconShears = (p: P) => (
+  <Svg {...p}>
+    <path d="M14 4 6.5 17.5M10 4l7.5 13.5" />
+    <circle cx="6" cy="19" r="2.2" {...duo} />
+    <circle cx="18" cy="19" r="2.2" {...duo} />
+    <path d="M12 9.5 12 3" />
+  </Svg>
+);
+export const IconRelocate = (p: P) => (
+  <Svg {...p}>
+    <circle cx="8" cy="7.5" r="3.5" {...duo} />
+    <path d="M8 11v5M5.5 16h5l-.6 4.2a1 1 0 0 1-1 .8H7.1a1 1 0 0 1-1-.8Z" />
+    <path d="M14 9h6m-2.5-2.5L20 9l-2.5 2.5" />
+  </Svg>
+);
+export const IconSoil = (p: P) => (
+  <Svg {...p}>
+    <path d="M7 6c0-1 1-2 2-2h6c1 0 2 1 2 2l2 13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z" {...duo} />
+    <path d="M8 4.5c1.3 1 6.7 1 8 0M9 12c1-1 2.5-1 3.5 0s2.5 1 3.5 0M9 15.5c1-1 2.5-1 3.5 0s2.5 1 3.5 0" />
+  </Svg>
+);
+
 /* ---- Process ------------------------------------------------------------ */
 export const IconBoq = (p: P) => (
   <Svg {...p}>
@@ -238,4 +267,8 @@ export const SERVICE_ICONS = {
   shovel: IconPlanting,
   flower: IconLandscape,
   droplets: IconDrip,
+  grass: IconGrass,
+  shears: IconShears,
+  relocate: IconRelocate,
+  soil: IconSoil,
 } as const;

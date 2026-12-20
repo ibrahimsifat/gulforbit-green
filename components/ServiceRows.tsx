@@ -6,7 +6,7 @@ import { href, type Locale } from "@/lib/i18n";
 import { IconArrow, SERVICE_ICONS } from "./icons";
 import { Img } from "./Img";
 
-export const SUPPLY_SLUGS = ["tree-supply", "palm-supply", "plant-supply"];
+export const SUPPLY_SLUGS = ["tree-supply", "palm-supply", "plant-supply", "grass", "soil-fertilizer"];
 
 /** Supply services as editorial "nursery rows", install services as dark cards. */
 export function ServiceRows({ locale, Hn = "h3" }: { locale: Locale; Hn?: "h2" | "h3" }) {
@@ -25,7 +25,7 @@ export function ServiceRows({ locale, Hn = "h3" }: { locale: Locale; Hn?: "h2" |
               </Link>
               <div>
                 <div className="flex items-center gap-3">
-                  <span className="num text-sm font-semibold text-sap-500">0{i + 1}</span>
+                  <span className="num text-sm font-semibold text-sap-500">{String(i + 1).padStart(2, "0")}</span>
                   <Icon className="h-7 w-7 text-sap-500" />
                   <Hn className="text-2xl font-bold"><Link href={href(locale, `services/${s.slug}`)} className="link-grow">{s.name[locale]}</Link></Hn>
                 </div>

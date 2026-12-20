@@ -4,6 +4,7 @@
 import { createServer } from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import { brotliCompressSync, gzipSync } from "node:zlib";
 
 const ROOT = path.resolve("out");
 const PORT = Number(process.argv[2] || process.env.PORT || 3456);
@@ -30,6 +31,15 @@ createServer((req, res) => {
     res.writeHead(404, { "Content-Type": TYPES[".html"] });
     return res.end(readFileSync(path.join(ROOT, "404.html")));
   }
-  res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
-  res.end(readFileSync(file));
+  // Compress text like Cloudflare does, so local Lighthouse numbers are realistic.
+  const type = TYPES[path.extname(file)] || "application/octet-stream";
+  let body = readFileSync(file);
+  const headers = { "Content-Type": type, "Cache-Control": url.startsWith("/_next/static/") || url.startsWith("/fonts/") ? "public, max-age=31536000, immutable" : "no-cache" };
+  const enc = String(req.headers["accept-encoding"] || "");
+  if (/text|javascript|json|xml|svg/.test(type)) {
+    if (enc.includes("br")) { body = brotliCompressSync(body); headers["Content-Encoding"] = "br"; }
+    else if (enc.includes("gzip")) { body = gzipSync(body); headers["Content-Encoding"] = "gzip"; }
+  }
+  res.writeHead(200, headers);
+  res.end(body);
 }).listen(PORT, () => console.log(`serving out/ on http://localhost:${PORT}`));

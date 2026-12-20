@@ -13,7 +13,7 @@ export default function NotFound() {
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <a href="/" className="rounded-lg bg-leaf-700 px-5 py-3 font-semibold text-white">الرئيسية</a>
             <a href="/en" className="rounded-lg border border-leaf-200 bg-white px-5 py-3 font-semibold text-leaf-800">Home (English)</a>
-            <a href="https://wa.me/966532429504" className="rounded-lg bg-[#1f9d55] px-5 py-3 font-semibold text-white">واتساب / WhatsApp</a>
+            <a href="https://wa.me/966532429504" className="rounded-lg bg-whatsapp px-5 py-3 font-semibold text-white">واتساب / WhatsApp</a>
           </div>
         </div>
       </body>

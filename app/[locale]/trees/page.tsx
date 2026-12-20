@@ -6,6 +6,9 @@ import { PageHero } from "@/components/PageHero";
 import { SpeciesExplorer } from "@/components/SpeciesExplorer";
 import { HOME_V1 as H } from "@/content/home";
 import { serviceBySlug } from "@/content/services";
+import { CATEGORY_LABEL } from "@/content/species";
+import { JsonLd } from "@/components/JsonLd";
+import { itemListSchema } from "@/lib/seo/itemlist";
 import { AVAILABLE_SPECIES, TREE_CATEGORIES, UI } from "@/content/site";
 import { href } from "@/lib/i18n";
 import { getLocale, type LocaleParams } from "@/lib/page";
@@ -22,10 +25,10 @@ const T = {
     ar: "هذه فئات المخزون الرئيسية. التوفر والمقاسات تتغير حسب الموسم، لذلك نؤكد الأصناف والأحجام المتاحة عند كل طلب ونرسل صوراً حديثة لها. إذا كان لديك جدول نباتات من المخطط، أرسله كما هو ونطابقه مع المتاح أو نقترح بديلاً بنفس الاستخدام.",
     en: "These are the main stock categories. Availability and sizes change with the season, so we confirm the species and sizes available for each request and send recent photos. If you have a plant schedule from the drawings, send it as is and we match it to stock or suggest an alternative for the same use.",
   },
-  stockTitle: { ar: "أصناف متوفرة الآن في مشتلنا", en: "Species available now at our nursery" },
+  stockTitle: { ar: "الأصناف التي نورّدها", en: "Species we supply" },
   stockIntro: {
-    ar: "هذه الأصناف متوفرة حالياً في مشتلنا بالرياض. المقاسات والكميات تتغير، لذلك نؤكدها مع صور حديثة عند كل طلب. أضف ما تحتاجه إلى قائمة الطلب وأرسلها كرسالة واحدة.",
-    en: "These species are currently available at our nursery in Riyadh. Sizes and quantities change, so we confirm them with recent photos for each request. Add what you need to your request list and send it as one message.",
+    ar: "أشجار محلية وأشجار ظل ومزهرة ومثمرة، ونخيل وشجيرات ومغطيات تربة ونجيل. المقاسات والكميات تتغير، لذلك نؤكدها مع صور حديثة عند كل طلب. افتح أي صنف لترى مواصفاته، أو أضفه إلى قائمة الطلب وأرسل القائمة كرسالة واحدة.",
+    en: "Native, shade, flowering and fruit trees, plus palms, shrubs, ground covers and grass. Sizes and quantities change, so we confirm them with recent photos for each request. Open any species for its details, or add it to your request list and send the list as one message.",
   },
   refTitle: { ar: "مرجع الأصناف", en: "Species reference" },
   colName: { ar: "الصنف", en: "Species" },
@@ -43,6 +46,7 @@ export default async function TreesPage({ params }: LocaleParams) {
   const locale = await getLocale(params);
   return (
     <>
+      <JsonLd data={itemListSchema(locale, T.h1[locale], AVAILABLE_SPECIES.map((sp) => ({ name: locale === "ar" ? sp.ar : sp.en, path: `trees/${sp.slug}` })))} />
       <PageHero locale={locale} crumbs={[{ name: UI.nav.trees[locale], path: "trees" }]} eyebrow={H.speciesEyebrow[locale]} title={T.h1[locale]} intro={T.intro[locale]} />
 
       <section className="container mt-14" aria-labelledby="stock">
@@ -86,9 +90,9 @@ export default async function TreesPage({ params }: LocaleParams) {
             <tbody className="divide-y divide-forest-700/10">
               {AVAILABLE_SPECIES.map((sp) => (
                 <tr key={sp.slug}>
-                  <td className="p-3 font-medium">{locale === "ar" ? sp.ar : sp.en}{locale === "en" && <span className="ms-2 text-bark-500" lang="ar">{sp.ar}</span>}</td>
+                  <td className="p-3 font-medium"><Link href={href(locale, `trees/${sp.slug}`)} className="link-grow text-forest-900">{locale === "ar" ? sp.ar : sp.en}</Link>{locale === "en" && <span className="ms-2 text-bark-500" lang="ar">{sp.ar}</span>}</td>
                   <td className="p-3 italic text-bark-500" dir="ltr" lang="la">{sp.botanical ?? "—"}</td>
-                  <td className="p-3 text-bark-700">{H.use[sp.use][locale]}</td>
+                  <td className="p-3 text-bark-700">{CATEGORY_LABEL[sp.category][locale]}</td>
                 </tr>
               ))}
             </tbody>

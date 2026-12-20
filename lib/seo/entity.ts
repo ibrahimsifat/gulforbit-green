@@ -36,6 +36,11 @@ export function entityGraph(locale: string) {
     // Gulf Orbit Green is a brand of Gulf Orbit Company; same legal entity as gulforbit.sa.
     parentOrganization: { "@type": "Organization", "@id": `${COMPANY.parent.url}/#organization`, name: COMPANY.parent.name, url: COMPANY.parent.url },
     telephone: COMPANY.phoneIntl,
+    // Topics the company is an authority on, for entity understanding in search and AI answers.
+    knowsAbout: [
+      "Tree supply", "Palm supply", "Seedling supply", "Landscaping", "Drip irrigation", "Tree planting", "Tree relocation", "Landscape maintenance", "Natural turf", "Planting soil",
+      "Native trees of Saudi Arabia", "Ziziphus spina-christi", "Prosopis cineraria", "Azadirachta indica", "Washingtonia robusta",
+    ],
     contactPoint: {
       "@type": "ContactPoint",
       telephone: COMPANY.phoneIntl,

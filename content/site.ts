@@ -47,8 +47,8 @@ export const HOME = {
   },
   servicesTitle: { ar: "خدماتنا للمشاريع", en: "Our services for projects" },
   servicesIntro: {
-    ar: "ست خدمات يمكن طلبها منفصلة أو معاً في طلب واحد، من توريد شتلة واحدة الصنف بكميات كبيرة إلى تنفيذ بند اللاندسكيب كاملاً مع الري.",
-    en: "Six services you can order separately or together, from a large quantity of one species to the full landscape package with irrigation.",
+    ar: "خدمات يمكن طلبها منفصلة أو معاً في طلب واحد، من توريد صنف واحد بكميات كبيرة إلى تنفيذ بند اللاندسكيب كاملاً مع الري والصيانة.",
+    en: "Services you can order separately or together, from a large quantity of one species to the full landscape package with irrigation and maintenance.",
   },
   proofTitle: { ar: "صور حقيقية من مشتلنا في الرياض", en: "Real photos from our nursery in Riyadh" },
   proofIntro: {
@@ -145,20 +145,5 @@ export const GALLERY: { image: string; alt: L }[] = [
   { image: "acacia-like-trees", alt: { ar: "أشجار بأوراق صغيرة", en: "Small-leaved trees" } },
 ];
 
-/**
- * Species the owner confirmed in stock (list sent 2026-12-20, spellings confirmed
- * the same day). Botanical names only where the identification is certain;
- * "طلح ملحي" stays Arabic-only by owner decision. No water-need or size claims
- * until the owner supplies sizes.
- */
-export const AVAILABLE_SPECIES: { slug: string; ar: string; en: string; botanical?: string; use: "shade" | "flowering"; form: "round" | "umbrella" | "oval" | "tiered" | "flowering"; flower?: string }[] = [
-  { slug: "ash", ar: "لسان العصفور", en: "Ash tree", botanical: "Fraxinus", use: "shade", form: "oval" },
-  { slug: "talh-malhi", ar: "طلح ملحي", en: "Talh Malhi (salt-tolerant Acacia)", use: "shade", form: "umbrella" },
-  { slug: "acacia", ar: "أكاسيا", en: "Acacia", botanical: "Acacia", use: "shade", form: "umbrella" },
-  { slug: "indian-almond", ar: "لوز هندي", en: "Indian almond", botanical: "Terminalia catappa", use: "shade", form: "tiered" },
-  { slug: "prosopis", ar: "بروسوبس", en: "Prosopis", botanical: "Prosopis", use: "shade", form: "umbrella" },
-  { slug: "neem", ar: "نيم", en: "Neem", botanical: "Azadirachta indica", use: "shade", form: "round" },
-  { slug: "tecoma", ar: "تيكوما", en: "Tecoma", botanical: "Tecoma stans", use: "flowering", form: "flowering", flower: "#E9B949" },
-  { slug: "jacaranda", ar: "جاكرندا", en: "Jacaranda", botanical: "Jacaranda mimosifolia", use: "flowering", form: "flowering", flower: "#9B7BD0" },
-  { slug: "lebbek", ar: "لبخ (لبق)", en: "Lebbek tree", botanical: "Albizia lebbeck", use: "shade", form: "umbrella" },
-];
+/** Species catalogue lives in content/species.ts; kept here for existing imports. */
+export { SPECIES as AVAILABLE_SPECIES } from "./species.ts";

@@ -44,3 +44,30 @@ test("home copy fits snippets", () => {
   }
   assert.equal(HOME_FAQS.length, 6);
 });
+
+import { SPECIES, CATEGORY_SERVICE } from "../content/species.ts";
+
+test("species catalogue: complete, unique and claim-safe", () => {
+  const slugs = new Set();
+  const notes = new Set();
+  const tips = new Set();
+  for (const s of SPECIES) {
+    assert.ok(!slugs.has(s.slug), `duplicate slug ${s.slug}`);
+    slugs.add(s.slug);
+    for (const l of ["ar", "en"]) {
+      assert.ok(s.note[l].split(/\s+/).length >= (l === "ar" ? 9 : 10), `${s.slug} ${l} note too short`);
+      assert.ok(s.tip[l].split(/\s+/).length >= 8, `${s.slug} ${l} tip too short`);
+      assert.ok(s.uses[l].length >= 2, `${s.slug} ${l} needs 2+ uses`);
+      notes.add(s.note[l]);
+      tips.add(s.tip[l]);
+    }
+    assert.equal(s.uses.ar.length, s.uses.en.length, `${s.slug} uses parity`);
+    assert.ok(SERVICES.some((x) => x.slug === CATEGORY_SERVICE[s.category]), `${s.slug} category has no service`);
+    if (s.wiki) assert.match(s.wiki, /^[A-Z][A-Za-z_()-]+$/, `${s.slug} wiki title looks wrong`);
+  }
+  // Scaled-content guard: every page's note and tip must be its own.
+  assert.equal(notes.size, SPECIES.length * 2, "species notes must be unique");
+  assert.equal(tips.size, SPECIES.length * 2, "species tips must be unique");
+  const all = JSON.stringify(SPECIES);
+  for (const re of BANNED_CLAIMS) assert.ok(!re.test(all), `banned phrase in species: ${re}`);
+});
