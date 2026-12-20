@@ -25,6 +25,7 @@ and send an actionable request for work we can fulfil? If not, it does not proce
 - Locales: Arabic default **unprefixed** (`app/[locale]` with `ar`, hoisted to `/` by `scripts/finalize-export.mjs`), English at `/en`. x-default = Arabic. Dev server maps `/x` → `/ar/x` with rewrites
 - Content: `content/services.ts` + `content/services-extra.ts` (10 services), `content/species.ts` (30 species, one page each at `/trees/<slug>`), `content/home.ts`, `content/site.ts`
 - Design system: docs/design/DESIGN-PLAN.md; custom icons in `components/icons/`; motion in `app/globals.css` + `components/Motion.tsx`
+- Company profile: designed in Claude Design (Arabic-first, 17 pages); the published PDF is `public/profile/gulf-orbit-green-company-profile-2026.pdf`, linked by `components/ProfileDownload.tsx` (home, about, contact, footer). Replace that file to update it
 - Latest SEO/AI-search review and spam-policy self-check: docs/research/seo-geo-review-2026-12-20.md
 - NAP: `config/company.ts` only. SEO helpers: `lib/seo/*` (metadata, hreflang, entity graph with stable `@id`)
 - Photos: `public/images/nursery/<name>-{480,960}.webp`, rendered by `components/Img.tsx`
@@ -42,6 +43,7 @@ pnpm dev                                    # :3002
 node --experimental-strip-types scripts/make-llms.mjs   # regenerate public/llms.txt after content changes
 node scripts/make-contact-assets.mjs        # regenerate WhatsApp QR + vCard after NAP changes
 node scripts/make-brand-assets.mjs          # rebuild logo, favicons, OG image from brand/source/
+node --experimental-strip-types scripts/build-profile.mjs   # early profile draft: profile/src → HTML + PDF (not committed)
 ```
 
 ## Rules

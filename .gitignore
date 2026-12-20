@@ -6,3 +6,8 @@ next-env.d.ts
 .env*
 .DS_Store
 .wrangler/
+
+# Built company-profile drafts (regenerate: node --experimental-strip-types scripts/build-profile.mjs).
+# The published profile is public/profile/*.pdf (designed in Claude Design).
+/profile/*.html
+/profile/*.pdf

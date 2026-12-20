@@ -7,6 +7,7 @@ import { composeWhatsApp } from "@/lib/whatsapp";
 import { DripLine } from "./DripLine";
 import { IconClock, IconMail, IconPhone, IconPin, IconWhatsApp } from "./icons";
 import { Logo } from "./Logo";
+import { ProfileLink } from "./ProfileDownload";
 
 const T = {
   links: { ar: "روابط", en: "Links" },
@@ -51,6 +52,7 @@ export function Footer({ locale }: { locale: Locale }) {
             <li className={item}><IconMail className="h-5 w-5 shrink-0 text-leaf-300" /><a href={mailHref} dir="ltr" className="link-grow">{COMPANY.email}</a></li>
             <li className={item}><IconClock className="h-5 w-5 shrink-0 text-leaf-300" />{T.hours[locale]}</li>
             <li className={item}><IconPin className="h-5 w-5 shrink-0 text-leaf-300" />{T.place[locale]}</li>
+            <li className={item}><ProfileLink locale={locale} className="link-grow text-leaf-100 hover:text-white [&>svg]:text-leaf-300" /></li>
           </ul>
         </div>
       </div>

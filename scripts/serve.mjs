@@ -8,7 +8,7 @@ import { brotliCompressSync, gzipSync } from "node:zlib";
 
 const ROOT = path.resolve("out");
 const PORT = Number(process.argv[2] || process.env.PORT || 3456);
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".ico": "image/x-icon" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".ico": "image/x-icon", ".png": "image/png", ".pdf": "application/pdf", ".vcf": "text/vcard", ".mp4": "video/mp4" };
 
 function resolve(urlPath) {
   const clean = decodeURIComponent(urlPath.split("?")[0]).replace(/\/+$/, "") || "/";

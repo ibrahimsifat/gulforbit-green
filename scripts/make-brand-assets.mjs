@@ -56,6 +56,7 @@ const white = { r: 255, g: 255, b: 255, alpha: 1 };
 await sharp(mark).resize(144, 144, { fit: "contain", background: clear }).webp({ quality: 92, alphaQuality: 100 }).toFile(`${OUT}/mark-144.webp`);
 await sharp(mark).resize(256, 256, { fit: "contain", background: clear }).png({ compressionLevel: 9 }).toFile(`${OUT}/mark-256.png`);
 await sharp(await onDark(mark)).resize(144, 144, { fit: "contain", background: clear }).webp({ quality: 92, alphaQuality: 100 }).toFile(`${OUT}/mark-light-144.webp`);
+await sharp(await onDark(lockup)).resize({ width: 900 }).webp({ quality: 92, alphaQuality: 100 }).toFile(`${OUT}/logo-lockup-light-900.webp`);
 // Full English lockup, transparent (about page, print, partners).
 await sharp(lockup).resize({ width: 900 }).webp({ quality: 92, alphaQuality: 100 }).toFile(`${OUT}/logo-lockup-900.webp`);
 await sharp(lockup).resize({ width: 900 }).png({ compressionLevel: 9 }).toFile(`${OUT}/logo-lockup-900.png`);

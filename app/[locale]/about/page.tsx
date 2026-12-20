@@ -3,6 +3,7 @@ import { Img } from "@/components/Img";
 import { LogoMark } from "@/components/Logo";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/Cta";
+import { ProfileDownload } from "@/components/ProfileDownload";
 import { JsonLd } from "@/components/JsonLd";
 import { COMPANY } from "@/config/company";
 import { HOME, UI } from "@/content/site";
@@ -92,6 +93,7 @@ export default async function AboutPage({ params }: LocaleParams) {
           <a href={locale === "ar" ? COMPANY.parent.url : `${COMPANY.parent.url}/en`} className="btn relative border border-white/30 text-white hover:bg-white/10">{T.parentLink[locale]} <IconArrow className="h-4 w-4" /></a>
         </div>
       </section>
+      <ProfileDownload locale={locale} className="mt-28" />
       <CtaBand locale={locale} />
     </>
   );

@@ -4,6 +4,7 @@ import { HeroTree } from "@/components/home/HeroTree";
 import { CoverageMap } from "@/components/home/CoverageMap";
 import { QuickRequestBar } from "@/components/home/QuickRequestBar";
 import { CtaBand } from "@/components/Cta";
+import { ProfileDownload } from "@/components/ProfileDownload";
 import { IconArrow, IconBuilding, IconCameraLeaf, IconPin, IconTruckTree } from "@/components/icons";
 import { Img } from "@/components/Img";
 import { JsonLd } from "@/components/JsonLd";
@@ -173,6 +174,7 @@ export default async function HomePage({ params }: LocaleParams) {
       </section>
 
       {/* 9 — Closing CTA */}
+      <ProfileDownload locale={locale} className="mt-28" />
       <CtaBand locale={locale} />
     </>
   );

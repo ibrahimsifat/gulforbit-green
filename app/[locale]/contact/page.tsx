@@ -1,3 +1,4 @@
+import { ProfileDownload } from "@/components/ProfileDownload";
 import { FaqList, faqSchema } from "@/components/Faq";
 import { CoverageMap } from "@/components/home/CoverageMap";
 import { HoursTable } from "@/components/HoursTable";
@@ -106,6 +107,8 @@ export default async function ContactPage({ params }: LocaleParams) {
           </a>
         </div>
       </section>
+
+      <ProfileDownload locale={locale} className="mt-16" />
 
       <section className="container mt-16 grid items-start gap-8 lg:grid-cols-3" aria-labelledby="det">
         <div className="lg:col-span-2">
